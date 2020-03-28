@@ -8,7 +8,7 @@ Verification schema is as same as the structure of data you verify for.
 const target = 'plain string'
 
 const schema = VerifyJs.createSchema({
-  $rules: [
+  $rule: [
     // rules for the target string
   ]
 })
@@ -29,33 +29,33 @@ const target = {
 }
 
 const schema = VerifyJs.createSchema({
-  $rules: [
+  $rule: [
     // rules for the target object
   ],
   $iter: {
-    $rules: [
+    $rule: [
       // rules for all elements of target
     ]
   },
   root: {
-    $rules: [
+    $rule: [
       // rules for the root object
     ],
     nested: {
-      $rules: [
+      $rule: [
         // rules for the nested object
       ],
       leaf: {
-        $rules: [
+        $rule: [
           // rules for the leaf array
         ],
         $iter: {
-          $rules: [
+          $rule: [
             // rules for all leaf's elements
           ]
         },
         1: {
-          $rules: [
+          $rule: [
             // rules for second element of the leaf
           ]
         }
@@ -106,7 +106,7 @@ const schema = VerifyJs.createSchema({
   root: {
     nested: {
       $iter: {
-        $rules: [
+        $rule: [
           required(),
           isStringStarsWith('value'),
           isNthElement(0),
@@ -132,7 +132,7 @@ const target = [
 
 const schema = VerifyJs.createSchema({
   $iter: {
-    $rules: [
+    $rule: [
       required(),
       isStringStarsWith('value'),
       isNthElement(0),
