@@ -128,7 +128,8 @@ const schema = VerifyJs.createSchema({
 
 ```javascript
 const target = [
-  'value1'
+  'value1',
+  'value2'
 ]
 
 const schema = VerifyJs.createSchema({
