@@ -1,15 +1,21 @@
 # Getting Started
 
 ```javascript
-const data = 'hello world'
+const form = {
+  account: 'hello world'
+}
 
 const schema = VerifyJS.createSchema({
-  $rule: function (value) {
-    return value === 'hello world'
+  field: {
+    $rule: [
+      function custom (value) {
+        return value === 'hello world'
+      }
+    ]
   }
 })
 
-const result = schema.$verifySync(data)
+const result = schema.$verifySync(form)
 
 result.$hasError // false
 ```
