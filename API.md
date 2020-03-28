@@ -1,5 +1,66 @@
 # Schema
 
+## Structure
+
+Verification schema is as same as the structure of data you verify for.
+
+### Plain Object
+
+```javascript
+const data = 'hello world'
+
+const schema = VerifyJs.createSchema({}) // schema for data
+```
+
+### Array
+
+```javascript
+const data = [
+  'hello world'
+]
+
+const schema = VerifyJs.createSchema({ // schema for data
+  $iter: {}, // schema for data[?]
+  0: {} // schema for data[0]
+})
+```
+
+### Object
+
+```javascript
+const data = {
+  hello: 'world'
+}
+
+const schema = VerifyJs.createSchema({ // schema for data
+  $iter: {}, // schema for data.?
+  hello: {} // schema for data.hello
+})
+```
+
+### Full Example
+
+```javascript
+const data = {
+  nested: [
+    {
+      hello: 'world',
+    }
+  ]
+}
+
+const schema = VerifyJs.createSchema({
+  $iter: {}, // schema for data.?
+  nested: { // schema for data.nested
+    $iter: {}, // schema for data.nested[?]
+    0: { // schema for data.nested[0]
+      $iter: {}, // schema for data.nested[0].?
+      hello: {}, // schema for data.nested[0].hello
+    }
+  }
+})
+```
+
 ## Rule
 
 Rule methods will be called with all information you might need.
@@ -46,67 +107,6 @@ const schema = VerifyJs.createSchema({
           isNestedIn(['root', 'nested'])
         ]
       }
-    }
-  }
-})
-```
-
-## Structure
-
-Verification schema is as same as the structure of data you verify for.
-
-### Plain Object
-
-```javascript
-const data = 'hello world'
-
-const schema = VerifyJs.createSchema({}) // for data
-```
-
-### Array
-
-```javascript
-const data = [
-  'hello world'
-]
-
-const schema = VerifyJs.createSchema({ // for data
-  $iter: {}, // for data[?]
-  0: {} // for data[0]
-})
-```
-
-### Object
-
-```javascript
-const data = {
-  hello: 'world'
-}
-
-const schema = VerifyJs.createSchema({ // for data
-  $iter: {}, // for data.?
-  hello: {} // for data.hello
-})
-```
-
-### Full Example
-
-```javascript
-const data = {
-  nested: [
-    {
-      hello: 'world',
-    }
-  ]
-}
-
-const schema = VerifyJs.createSchema({
-  $iter: {}, // for data.?
-  nested: { // for data.nested
-    $iter: {}, // for data.nested[?]
-    0: { // for data.nested[0]
-      $iter: {}, // for data.nested[0].?
-      hello: {}, // for data.nested[0].hello
     }
   }
 })
