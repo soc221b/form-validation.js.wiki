@@ -1,72 +1,5 @@
 # Schema
 
-## Structure
-
-Verification schema is as same as the structure of data you verify for.
-
-```javascript
-const target = 'plain string'
-
-const schema = VerifyJs.createSchema({
-  $rule: [
-    // rules for the target string
-  ]
-})
-
-schema.$verifySync(target)
-```
-
-```javascript
-const target = {
-  root: {
-    nested: {
-      leaf: [
-        'value1',
-        'value2'
-      ]
-    }
-  }
-}
-
-const schema = VerifyJs.createSchema({
-  $rule: [
-    // rules for the target object
-  ],
-  $iter: {
-    $rule: [
-      // rules for all elements of target
-    ]
-  },
-  root: {
-    $rule: [
-      // rules for the root object
-    ],
-    nested: {
-      $rule: [
-        // rules for the nested object
-      ],
-      leaf: {
-        $rule: [
-          // rules for the leaf array
-        ],
-        $iter: {
-          $rule: [
-            // rules for all leaf's elements
-          ]
-        },
-        1: {
-          $rule: [
-            // rules for second element of the leaf
-          ]
-        }
-      }
-    }
-  }
-})
-
-schema.$verifySync(target)
-```
-
 ## Rule
 
 Rule methods will be called with all information you might need.
@@ -113,6 +46,67 @@ const schema = VerifyJs.createSchema({
           isNestedIn(['root', 'nested'])
         ]
       }
+    }
+  }
+})
+```
+
+## Structure
+
+Verification schema is as same as the structure of data you verify for.
+
+### Plain Object
+
+```javascript
+const data = 'hello world'
+
+const schema = VerifyJs.createSchema({}) // for data
+```
+
+### Array
+
+```javascript
+const data = [
+  'hello world'
+]
+
+const schema = VerifyJs.createSchema({ // for data
+  $iter: {}, // for data[?]
+  0: {} // for data[0]
+})
+```
+
+### Object
+
+```javascript
+const data = {
+  hello: 'world'
+}
+
+const schema = VerifyJs.createSchema({ // for data
+  $iter: {}, // for data.?
+  hello: {} // for data.hello
+})
+```
+
+### Full Example
+
+```javascript
+const data = {
+  nested: [
+    {
+      hello: 'world',
+    }
+  ]
+}
+
+const schema = VerifyJs.createSchema({
+  $iter: {}, // for data.?
+  nested: { // for data.nested
+    $iter: {}, // for data.nested[?]
+    0: { // for data.nested[0]
+      $iter: {}, // for data.nested[0].?
+      hello: {}, // for data.nested[0].hello
     }
   }
 })
