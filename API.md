@@ -145,5 +145,5 @@ const schema = VerifyJs.createSchema({
 
 const result = schema.$verifySync(target) // verify the array array
 result[1].$reset() // reset first element
-result[2].$verifySync() // re-verify second element
+result.$iter.$verifySync() // re-verify all elements again
 ```
