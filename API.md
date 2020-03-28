@@ -13,7 +13,7 @@ const schema = VerifyJs.createSchema({
   ]
 })
 
-schema.$verify(target)
+schema.$verifySync(target)
 ```
 
 ```javascript
@@ -64,7 +64,7 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-schema.$verify(target)
+schema.$verifySync(target)
 ```
 
 ## Rule
@@ -123,6 +123,7 @@ const schema = VerifyJs.createSchema({
 ## Methods
 
 - `$verify()`
+- `$verifySync()`
 - `$reset()`
 
 ```javascript
@@ -141,7 +142,7 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-const result = schema.$verify(target) // verify the array array
+const result = schema.$verifySync(target) // verify the array array
 result[1].$reset() // reset first element
-result[2].$verify() // re-verify second element
+result[2].$verifySync() // re-verify second element
 ```
