@@ -1,6 +1,6 @@
 # Schema
 
-## Structure
+## Schema Structure
 
 Verification schema is as same as the structure of data you verify for.
 
@@ -61,7 +61,7 @@ const schema = VerifyJs.createSchema({
 })
 ```
 
-## Rule
+## Schema Rule
 
 Rule methods will be called with all information you might need.
 
@@ -114,7 +114,7 @@ const schema = VerifyJs.createSchema({
 
 # Instance
 
-## Methods
+## Instance Methods
 
 - `$verify()`
 - `$verifySync()`
