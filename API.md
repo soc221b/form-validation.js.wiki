@@ -4,7 +4,7 @@
 
 Verification schema is as same as the structure of data you verify for.
 
-### Plain Object
+### Basic
 
 ```javascript
 const data = 'hello world'
