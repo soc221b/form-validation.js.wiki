@@ -5,7 +5,7 @@ const form = {
   account: 'hello world'
 }
 
-const schema = VerifyJS.createSchema({
+const schema = VerifyJs.createSchema({
   field: {
     $rule: [
       function custom (value) {
