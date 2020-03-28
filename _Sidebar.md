@@ -1,0 +1,7 @@
+- [Introduction](https://github.com/iendeavor/verifier.js/wiki/Introduction)
+- [API](https://github.com/iendeavor/verifier.js/wiki/API)
+  + [Schema](https://github.com/iendeavor/verifier.js/wiki/API#schema)
+    + [Schema Structure](https://github.com/iendeavor/verifier.js/wiki/API#structure)
+    + [Schema Rule](https://github.com/iendeavor/verifier.js/wiki/API#rule)
+  + [Instance](https://github.com/iendeavor/verifier.js/wiki/API#instance)
+    + [Instance Methods](https://github.com/iendeavor/verifier.js/wiki/API#metho)
