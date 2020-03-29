@@ -1,4 +1,4 @@
-# Schema Structure
+# Structure
 
 Verification schema is as same as the structure of data you verify for.
 
@@ -63,7 +63,7 @@ const schema = VerifyJs.createSchema({
 })
 ```
 
-# Schema Rule
+# Rule
 
 Everything you throw from rule methods will be passed to the [`errors`](#instance-getters) getter.
 
