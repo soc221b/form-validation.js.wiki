@@ -1,6 +1,4 @@
-- [Home](https://github.com/iendeavor/verifier.js/wiki#)
-
-- [Introduction](https://github.com/iendeavor/verifier.js/wiki/Introduction#)
+- [Introduction](https://github.com/iendeavor/verifier.js/wiki/wiki#)
 
 - [Schema](https://github.com/iendeavor/verifier.js/wiki/Schema#)
   + [Structure](https://github.com/iendeavor/verifier.js/wiki/Schema#structure)
