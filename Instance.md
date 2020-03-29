@@ -36,7 +36,7 @@ result.password.$reset() // reset the password
 
 # Getters
 
-- $errors()
+- $getErrors()
 - $hasError()
 
 ```javascript
