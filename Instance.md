@@ -67,6 +67,6 @@ const schema = VerifyJs.createSchema({
 
 const result = schema.$verifySync(target)
 
-result.password.$errors() // ['Must be at least 6 characters long.', 'Must start with a letter.']
+result.password.$getErrors() // ['Must be at least 6 characters long.', 'Must start with a letter.']
 result.password.$hasError() // true
 ```
