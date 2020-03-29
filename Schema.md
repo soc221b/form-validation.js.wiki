@@ -105,6 +105,8 @@ const schema = VerifyJs.createSchema({
 
 # Normalize
 
+Using normalize to modify the value before verify it.
+
 ```javascript
 const form = {
   account: '  123'
