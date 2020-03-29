@@ -1,6 +1,4 @@
-# Instance
-
-## Instance Methods
+# Methods
 
 - `$verify()`
 - `$verifySync()`
@@ -36,7 +34,7 @@ const result = schema.$verifySync(target) // verify entire form
 result.password.$reset() // reset the password
 ```
 
-## Instance Getters
+# Getters
 
 - $errors()
 - $hasError()
