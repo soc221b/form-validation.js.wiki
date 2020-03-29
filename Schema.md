@@ -1,10 +1,8 @@
-# Schema
-
-## Schema Structure
+# Schema Structure
 
 Verification schema is as same as the structure of data you verify for.
 
-### Basic
+## Basic
 
 ```javascript
 const data = 'hello world'
@@ -12,7 +10,7 @@ const data = 'hello world'
 const schema = VerifyJs.createSchema({}) // schema for data
 ```
 
-### Array
+## Array
 
 ```javascript
 const data = [
@@ -27,7 +25,7 @@ const schema = VerifyJs.createSchema({ // schema for data
 })
 ```
 
-### Object
+## Object
 
 ```javascript
 const data = {
@@ -42,7 +40,7 @@ const schema = VerifyJs.createSchema({ // schema for data
 })
 ```
 
-### Nesting Example
+## Nesting Example
 
 ```javascript
 const form = {
@@ -65,7 +63,7 @@ const schema = VerifyJs.createSchema({
 })
 ```
 
-## Schema Rule
+# Schema Rule
 
 Everything you throw from rule methods will be passed to the [`errors`](#instance-getters) getter.
 
