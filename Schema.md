@@ -101,3 +101,20 @@ const schema = VerifyJs.createSchema({
   }
 })
 ```
+
+
+# Normalize
+
+```javascript
+const form = {
+  account: '  123'
+}
+
+const schema = VerifyJs.createSchema({
+  account: {
+    $normalize: function (value) {
+      return value.trim()
+    }
+  }
+})
+```
