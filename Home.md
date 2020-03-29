@@ -1,10 +1,6 @@
 # Getting Started
 
 ```javascript
-const form = {
-  password: '123'
-}
-
 // custom rules
 const minlength => length => value => {
   if (value.length < length) {
@@ -15,6 +11,10 @@ const startWithALetter = value => {
   if (/^[a-zA-Z]/.test(value) === false) {
     throw Error('Must start with a letter.')
   }
+}
+
+const form = {
+  password: '123'
 }
 
 const schema = VerifyJs.createSchema({
