@@ -27,6 +27,6 @@ const schema = VerifyJs.createSchema({
 })
 
 const result = schema.$verifySync(form)
-result.$hasError // true
-result.$errors // ['Must be at least 6 characters long.', 'Must start with a letter.']
+result.$hasError() // true
+result.$getErrors() // ['Must be at least 6 characters long.', 'Must start with a letter.']
 ```
