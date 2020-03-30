@@ -122,8 +122,6 @@ const schema = VerifyJs.createSchema({
 
 # Params
 
-This feature would be very useful when you have several rules that are common, e.g., give more information to users.
-
 ```javascript
 const canLogin => (value, params) => {
   if (params.isStrict) {
