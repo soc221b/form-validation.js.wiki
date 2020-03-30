@@ -120,3 +120,40 @@ const schema = VerifyJs.createSchema({
   }
 })
 ```
+
+# Params
+
+This feature would be very useful when you have several rules that are common, and you want to give more information to users or have some exception for it.
+
+```javascript
+const form = {
+  account: '123'
+}
+
+// custom rule functions
+const isSafety => (value, params) => {
+  let minLength = 10
+  if (params.mode === 'strict') {
+    minLength = 30
+  }
+  if (value.length < minlength) {
+    throw Error(`The ${params.field} is too weak.`)
+  }
+}
+
+const form = {
+  password: '123'
+}
+
+const schema = VerifyJs.createSchema({
+  password: {
+    $params: {
+      field: 'password'
+      mode: 'strict'
+    },
+    $rule: [
+      isSafety
+    ]
+  }
+})
+```
