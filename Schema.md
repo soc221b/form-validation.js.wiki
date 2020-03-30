@@ -120,7 +120,7 @@ const schema = VerifyJs.createSchema({
 
 # Params
 
-`$param: Object`
+`$params: Object`
 
 ```javascript
 const canLogin => (value, { params }) => {
