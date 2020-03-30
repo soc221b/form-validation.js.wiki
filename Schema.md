@@ -67,9 +67,8 @@ const schema = VerifyJs.createSchema({
 
 Everything you throw from rule methods will be passed to the [`errors`](#instance-getters) getter.
 
-```javascript
-function rule (value: any, { path: Array<string>, params: Object }): Error | undefined
-```
+`$rule: function (value: any, { path: Array<string>, params: Object }): Error | undefined`
+`$rule: Array<function (value: any, { path: Array<string>, params: Object }): Error | undefined>`
 
 ```javascript
 const minlength => length => value => {
@@ -102,9 +101,7 @@ const schema = VerifyJs.createSchema({
 
 Using normalize to modify the value before verify it.
 
-```javascript
-function normalize(value: any, { path: Array<string>, params: Object }): any
-```
+`$normalize: function (value: any, { path: Array<string>, params: Object }): any`
 
 ```javascript
 const form = {
@@ -121,6 +118,8 @@ const schema = VerifyJs.createSchema({
 ```
 
 # Params
+
+`$param: Object`
 
 ```javascript
 const canLogin => (value, { params }) => {
