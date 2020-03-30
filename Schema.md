@@ -76,7 +76,6 @@ const customRule = (value: any, path: Array<string>): Error | undefined {
 ```
 
 ```javascript
-// custom rule functions
 const minlength => length => value => {
   if (value.length < length) {
     throw Error(`Must be at least ${length} characters long.`)
@@ -126,12 +125,6 @@ const schema = VerifyJs.createSchema({
 This feature would be very useful when you have several rules that are common, e.g., give more information to users.
 
 ```javascript
-const form = {
-  account: '123'
-  password: '123'
-}
-
-// custom rule functions
 const canLogin => (value, params) => {
   if (params.isStrict) {
     throw Error(`The account or password is wrong.`)
