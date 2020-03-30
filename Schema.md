@@ -123,37 +123,36 @@ const schema = VerifyJs.createSchema({
 
 # Params
 
-This feature would be very useful when you have several rules that are common, and you want to custom the it.
+This feature would be very useful when you have several rules that are common, e.g., give more information to users.
 
 ```javascript
 const form = {
   account: '123'
+  password: '123'
 }
 
 // custom rule functions
-const isSafety => (value, params) => {
-  let minLength = 10
-  if (params.mode === 'strict') {
-    minLength = 30
-  }
-  if (value.length < minlength) {
-    throw Error(`The ${params.field} is too weak.`)
+const canLogin => (value, params) => {
+  if (params.isStrict) {
+    throw Error(`The account or password is wrong.`)
+  } else {
+    throw Error(`The password is wrong.`)
   }
 }
 
 const form = {
-  password: '123'
+  account: 'existed',
+  password: 'wrong password'
 }
 
 const schema = VerifyJs.createSchema({
-  password: {
-    $params: {
-      field: 'password'
-      mode: 'strict'
-    },
-    $rule: [
-      isSafety
-    ]
-  }
+  $params: {
+    isStrict: true,
+  },
+  $rule: [
+    canLogin
+  ],
+  account: {},
+  password: {}
 })
 ```
