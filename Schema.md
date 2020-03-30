@@ -123,7 +123,7 @@ const schema = VerifyJs.createSchema({
 
 # Params
 
-This feature would be very useful when you have several rules that are common, and you want to give more information to users or have some exception for it.
+This feature would be very useful when you have several rules that are common, and you want to custom the it.
 
 ```javascript
 const form = {
