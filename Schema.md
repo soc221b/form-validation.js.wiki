@@ -68,6 +68,7 @@ const schema = VerifyJs.createSchema({
 Everything you throw from rule methods will be passed to the [`errors`](#instance-getters) getter.
 
 `$rule: function (value: any, { path: Array<string>, params: Object }): Error | undefined`
+
 `$rule: Array<function (value: any, { path: Array<string>, params: Object }): Error | undefined>`
 
 ```javascript
