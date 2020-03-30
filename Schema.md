@@ -68,11 +68,7 @@ const schema = VerifyJs.createSchema({
 Everything you throw from rule methods will be passed to the [`errors`](#instance-getters) getter.
 
 ```javascript
-const customRule = (value: any, path: Array<string>): Error | undefined {
-  if (value === 'invalid') {
-    throw Error('something went error')
-  }
-}
+function rule (value: any, { path: Array<string>, params: Object }): Error | undefined
 ```
 
 ```javascript
@@ -107,6 +103,10 @@ const schema = VerifyJs.createSchema({
 Using normalize to modify the value before verify it.
 
 ```javascript
+function normalize(value: any, { path: Array<string>, params: Object }): any
+```
+
+```javascript
 const form = {
   account: '  123'
 }
@@ -123,7 +123,7 @@ const schema = VerifyJs.createSchema({
 # Params
 
 ```javascript
-const canLogin => (value, params) => {
+const canLogin => (value, { params }) => {
   if (params.isStrict) {
     throw Error(`The account or password is wrong.`)
   } else {
