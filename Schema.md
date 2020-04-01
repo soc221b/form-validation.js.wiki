@@ -100,7 +100,7 @@ const schema = VerifyJs.createSchema({
 
 # Normalize
 
-`$normalize: function (value: any, { path: Array<string>, params: Object }): any`
+`$normalize: function ({ value: any, path: Array<string>, params: Object }): any`
 
 Using normalize to modify the value before verify it.
 
@@ -111,7 +111,7 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   account: {
-    $normalize: function (value) {
+    $normalize: function ({ value }) {
       return value.trim()
     }
   }
@@ -122,28 +122,29 @@ const schema = VerifyJs.createSchema({
 
 `$params: Object`
 
+Sometimes you may need to pass something to rule methods to override default behavior.
+
 ```javascript
-const canLogin => ({ value, params }) => {
-  if (params.isStrict) {
-    return `The account or password is wrong.`
-  } else {
-    return `The password is wrong.`
+const minlength => length => ({ value, params }) => {
+  const language = params.messageLanguage || currentLanguage
+
+  if (value.length < length) {
+    return translate(`Must be at least ${length} characters long.`, { language })
   }
 }
 
 const form = {
-  account: 'existed',
-  password: 'wrong password'
+  password: '123',
 }
 
 const schema = VerifyJs.createSchema({
-  $params: {
-    isStrict: true,
-  },
-  $rule: [
-    canLogin
-  ],
-  account: {},
-  password: {}
+  password: {
+    $params: {
+      messageLanguage: 'en-US'
+    },
+    $rule: [
+      minLength(6)
+    ]
+  }
 })
 ```
