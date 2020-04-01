@@ -69,7 +69,7 @@ const schema = VerifyJs.createSchema({
 
 `$rule: Array<function ({ value: any, path: Array<string>, params: Object }): any>`
 
-Everything you return from rule methods will be passed to the [`getMessages`](/iendeavor/verifier.js/wiki/Instance#Getters) getter except `undefined`.
+Everything you return from rule methods will be passed to the [`getMessages`](/iendeavor/verifier.js/wiki/Instance#Getters) getter except for `undefined`.
 
 ```javascript
 const minlength => length => ({ value }) => {
