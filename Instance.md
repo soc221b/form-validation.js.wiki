@@ -8,12 +8,12 @@
 // custom rule functions
 const minlength => length => value => {
   if (value.length < length) {
-    throw Error(`Must be at least ${length} characters long.`)
+    return `Must be at least ${length} characters long.`
   }
 }
 const startWithALetter = value => {
   if (/^[a-zA-Z]/.test(value) === false) {
-    throw Error('Must start with a letter.')
+    return `Must start with a letter.`
   }
 }
 
@@ -36,20 +36,20 @@ result.password.$reset() // reset the password's status
 
 # Getters
 
-- $getErrors()
-- $hasError()
+- $getMessages()
+- $hasMessage()
 - $hasVerified()
 
 ```javascript
 // custom rule functions
 const minlength => length => value => {
   if (value.length < length) {
-    throw Error(`Must be at least ${length} characters long.`)
+    return `Must be at least ${length} characters long.`
   }
 }
 const startWithALetter = value => {
   if (/^[a-zA-Z]/.test(value) === false) {
-    throw Error('Must start with a letter.')
+    return `Must start with a letter.`
   }
 }
 
@@ -68,6 +68,6 @@ const schema = VerifyJs.createSchema({
 
 const result = schema.$verifySync(target)
 
-result.password.$getErrors() // ['Must be at least 6 characters long.', 'Must start with a letter.']
-result.password.$hasError() // true
+result.password.$getMessages() // [`Must be at least 6 characters long.`, `Must start with a letter.`]
+result.password.$hasMessage() // true
 ```
