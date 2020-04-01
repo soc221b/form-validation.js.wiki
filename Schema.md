@@ -71,7 +71,7 @@ const schema = VerifyJs.createSchema({
 
 If your rule method NOT returns an `undefined` then it will be treat as **message**.
 
-Everything you throw from rule methods will be passed to the [`getMessages`](#instance-getters) getter.
+Everything you throw from rule methods will be passed to the [`getMessages`](/iendeavor/verifier.js/wiki/Instance#Getters) getter.
 
 ```javascript
 const minlength => length => ({ value }) => {
