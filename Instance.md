@@ -38,6 +38,7 @@ result.password.$reset() // reset the password's status
 
 - $getErrors()
 - $hasError()
+- $hasVerified()
 
 ```javascript
 // custom rule functions
