@@ -2,14 +2,14 @@
 
 ```javascript
 // custom rules
-const minlength => length => value => {
+const minlength => length => ({ value }) => {
   if (value.length < length) {
-    throw Error(`Must be at least ${length} characters long.`)
+    return `Must be at least ${length} characters long.`
   }
 }
-const startWithALetter = value => {
+const startWithALetter = ({ value }) => {
   if (/^[a-zA-Z]/.test(value) === false) {
-    throw Error('Must start with a letter.')
+    return `Must start with a letter.`
   }
 }
 
@@ -27,6 +27,6 @@ const schema = VerifyJs.createSchema({
 })
 
 const result = schema.$verifySync(form)
-result.$hasError() // true
-result.$getErrors() // ['Must be at least 6 characters long.', 'Must start with a letter.']
+result.$hasMessage() // true
+result.$getMessages() // ['Must be at least 6 characters long.', 'Must start with a letter.']
 ```
