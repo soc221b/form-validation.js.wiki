@@ -65,21 +65,23 @@ const schema = VerifyJs.createSchema({
 
 # Rule
 
-`$rule: function (value: any, { path: Array<string>, params: Object }): Error | undefined`
+`$rule: function (value: any, { path: Array<string>, params: Object }): any`
 
-`$rule: Array<function (value: any, { path: Array<string>, params: Object }): Error | undefined>`
+`$rule: Array<function (value: any, { path: Array<string>, params: Object }): any>`
 
-Everything you throw from rule methods will be passed to the [`errors`](#instance-getters) getter.
+Everything you throw from rule methods will be passed to the [`getMessages`](#instance-getters) getter.
+
+We ONLY treat it as an error when your rule method returns `undefined`.
 
 ```javascript
 const minlength => length => value => {
   if (value.length < length) {
-    throw Error(`Must be at least ${length} characters long.`)
+    return `Must be at least ${length} characters long.`
   }
 }
 const startWithALetter = value => {
   if (/^[a-zA-Z]/.test(value) === false) {
-    throw Error('Must start with a letter.')
+    return `Must start with a letter.`
   }
 }
 
@@ -125,9 +127,9 @@ const schema = VerifyJs.createSchema({
 ```javascript
 const canLogin => (value, { params }) => {
   if (params.isStrict) {
-    throw Error(`The account or password is wrong.`)
+    return `The account or password is wrong.`
   } else {
-    throw Error(`The password is wrong.`)
+    return `The password is wrong.`
   }
 }
 
