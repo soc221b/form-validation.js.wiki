@@ -72,11 +72,6 @@ const schema = VerifyJs.createSchema({
 Except for the `undefined`, Anything is returned from rule methods that will be passed to the [`getMessages`](/iendeavor/verifier.js/wiki/Instance#Getters) getter.
 
 ```javascript
-const minlength => length => ({ value }) => {
-  if (value.length < length) {
-    return `Must be at least ${length} characters long.`
-  }
-}
 const startWithALetter = ({value}) => {
   if (/^[a-zA-Z]/.test(value) === false) {
     return `Must start with a letter.`
@@ -90,7 +85,6 @@ const form = {
 const schema = VerifyJs.createSchema({
   password: {
     $rule: [
-      minLength(6),
       startWithALetter
     ]
   }
