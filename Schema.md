@@ -129,7 +129,7 @@ const minlength => length => ({ value, params }) => {
   const language = params.messageLanguage || currentLanguage
 
   if (value.length < length) {
-    return translate(`Must be at least ${length} characters long.`, { language })
+    return translate(`Must be at least {length} characters long.`, { language, length })
   }
 }
 
