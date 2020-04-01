@@ -40,7 +40,7 @@ const schema = VerifyJs.createSchema({ // schema for data
 })
 ```
 
-## Nesting Example
+## Full Example
 
 ```javascript
 const form = {
@@ -52,12 +52,33 @@ const form = {
 }
 
 const schema = VerifyJs.createSchema({
-  $iter: {}, // form.?
-  whitelist: { // form.whitelist
-    $iter: {}, // form.whitelist[?]
-    0: { // form.whitelist[0]
-      $iter: {}, // form.whitelist[0].?
-      ip: {}, // form.whitelist[0].ip
+  $iter: {},
+  $rule: [],
+  $params: {},
+  $normalize: function () {},
+  whitelist: {
+    $rule: [],
+    $params: {},
+    $normalize: function () {},
+    $iter: {
+      $rule: [],
+      $params: {},
+      $normalize: function () {},
+    },
+    0: {
+      $rule: [],
+      $params: {},
+      $normalize: function () {},
+      $iter: {
+        $rule: [],
+        $params: {},
+        $normalize: function () {},
+      },
+      ip: {
+        $rule: [],
+        $params: {},
+        $normalize: function () {},
+      },
     }
   }
 })
