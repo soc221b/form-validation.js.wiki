@@ -10,3 +10,4 @@
   + [Getters](https://github.com/iendeavor/verifier.js/wiki/Instance#Getters)
 
 - [Advanced Usage](https://github.com/iendeavor/verifier.js/wiki/Advanced-usage#)
+  + [Custom Message](https://github.com/iendeavor/verifier.js/wiki/Advanced-usage#custom-message)
