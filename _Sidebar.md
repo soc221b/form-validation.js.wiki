@@ -8,3 +8,5 @@
 - [Instance](https://github.com/iendeavor/verifier.js/wiki/Instance#)
   + [Methods](https://github.com/iendeavor/verifier.js/wiki/Instance#Methods)
   + [Getters](https://github.com/iendeavor/verifier.js/wiki/Instance#Getters)
+
+- [Advanced Usage](https://github.com/iendeavor/verifier.js/wiki/Advanced-usage#)
