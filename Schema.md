@@ -69,9 +69,9 @@ const schema = VerifyJs.createSchema({
 
 `$rule: Array<function ({ value: any, path: Array<string>, params: Object }): any>`
 
-Everything you throw from rule methods will be passed to the [`getMessages`](#instance-getters) getter.
+If your rule method NOT returns an `undefined` then it will be treat as `message`.
 
-We ONLY treat it as an error when your rule method returns `undefined`.
+Everything you throw from rule methods will be passed to the [`getMessages`](#instance-getters) getter.
 
 ```javascript
 const minlength => length => ({ value }) => {
