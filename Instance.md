@@ -31,7 +31,7 @@ const schema = VerifyJs.createSchema({
 })
 
 const result = schema.$verifySync(target) // verify entire form
-result.password.$reset() // reset the password
+result.password.$reset() // reset the password's status
 ```
 
 # Getters
