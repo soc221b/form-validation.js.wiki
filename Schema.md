@@ -125,11 +125,11 @@ const schema = VerifyJs.createSchema({
 Sometimes you may need to pass something to rule methods to override default behavior.
 
 ```javascript
-const minlength => length => ({ value, params }) => {
+const startWithALetter = ({ value, params }) => {
   const language = params.messageLanguage || currentLanguage
 
-  if (value.length < length) {
-    return translate(`Must be at least {length} characters long.`, { language, length })
+  if (/^[a-zA-Z]/.test(value) === false) {
+    return translate(`Must start with a letter.`, { language })
   }
 }
 
@@ -143,7 +143,7 @@ const schema = VerifyJs.createSchema({
       messageLanguage: 'en-US'
     },
     $rule: [
-      minLength(6)
+      startWithALetter
     ]
   }
 })
