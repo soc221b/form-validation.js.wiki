@@ -52,32 +52,32 @@ const form = {
 }
 
 const schema = VerifyJs.createSchema({
-  $iter: {},
-  $rule: [],
-  $params: {},
+  $rule: [], // for form
   $normalize: function () {},
+  $params: {},
+  $iter: {},
   whitelist: {
-    $rule: [],
-    $params: {},
+    $rule: [], // for form.whitelist
     $normalize: function () {},
+    $params: {},
     $iter: {
-      $rule: [],
-      $params: {},
+      $rule: [], // for form.whitelist[?]
       $normalize: function () {},
+      $params: {},
     },
     0: {
-      $rule: [],
-      $params: {},
+      $rule: [], // for form.whitelist[0]
       $normalize: function () {},
+      $params: {},
       $iter: {
-        $rule: [],
-        $params: {},
+        $rule: [], // for form.whitelist[0].?
         $normalize: function () {},
+        $params: {},
       },
       ip: {
-        $rule: [],
-        $params: {},
+        $rule: [], // for form.whitelist[0].ip
         $normalize: function () {},
+        $params: {},
       },
     }
   }
