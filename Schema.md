@@ -54,30 +54,30 @@ const form = {
 const schema = VerifyJs.createSchema({
   $rule: [], // for form
   $normalize: function () {},
-  $params: {},
+  $param: {},
   $iter: {},
   whitelist: {
     $rule: [], // for form.whitelist
     $normalize: function () {},
-    $params: {},
+    $param: {},
     $iter: {
       $rule: [], // for form.whitelist[?]
       $normalize: function () {},
-      $params: {},
+      $param: {},
     },
     0: {
       $rule: [], // for form.whitelist[0]
       $normalize: function () {},
-      $params: {},
+      $param: {},
       $iter: {
         $rule: [], // for form.whitelist[0].?
         $normalize: function () {},
-        $params: {},
+        $param: {},
       },
       ip: {
         $rule: [], // for form.whitelist[0].ip
         $normalize: function () {},
-        $params: {},
+        $param: {},
       },
     }
   }
@@ -86,9 +86,9 @@ const schema = VerifyJs.createSchema({
 
 # Rule
 
-`$rule: function ({ value: any, path: Array<string>, params: Object }): any`
+`$rule: function ({ value: any, path: Array<string>, param: Object }): any`
 
-`$rule: Array<function ({ value: any, path: Array<string>, params: Object }): any>`
+`$rule: Array<function ({ value: any, path: Array<string>, param: Object }): any>`
 
 Except for the `undefined`, Anything is returned from rule methods that will be passed to the [`getMessages`](/iendeavor/verifier.js/wiki/Instance#Getters) getter.
 
@@ -115,7 +115,7 @@ const schema = VerifyJs.createSchema({
 
 # Normalize
 
-`$normalize: function ({ value: any, path: Array<string>, params: Object }): any`
+`$normalize: function ({ value: any, path: Array<string>, param: Object }): any`
 
 Using normalize to modify the value before verify it.
 
@@ -133,15 +133,15 @@ const schema = VerifyJs.createSchema({
 })
 ```
 
-# Params
+# Param
 
-`$params: Object`
+`$param: Object`
 
 Sometimes you may need to pass something to rule methods to override default behavior.
 
 ```javascript
-const startWithALetter = ({ value, params }) => {
-  const language = params.messageLanguage || currentLanguage
+const startWithALetter = ({ value, param }) => {
+  const language = param.messageLanguage || currentLanguage
 
   if (/^[a-zA-Z]/.test(value) === false) {
     return translate(`Must start with a letter.`, { language })
@@ -154,7 +154,7 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   password: {
-    $params: {
+    $param: {
       messageLanguage: 'en-US'
     },
     $rule: [
