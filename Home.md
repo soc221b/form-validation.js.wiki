@@ -14,13 +14,11 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   password: {
-    $rule: [
-      startWithALetter
-    ]
+    $rule: startWithALetter
   }
 })
 
 schema.$verifySync(form)
-schema.$hasMessage() // true
-schema.$getMessages() // ['Must start with a letter.']
+schema.$hasMessage // true
+schema.$message // ['Must start with a letter.']
 ```
