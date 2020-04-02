@@ -1,3 +1,13 @@
+The most customisable verification framework for JavaScript.
+
+# Feature
+
+🎯 Intuitive APIs.
+⌚️ Asynchronous Rules Support.
+🌐 Full-custom Message Support.
+💪 Written in TypeScript.
+0️⃣ No dependencies.
+
 # Getting Started
 
 ```javascript
