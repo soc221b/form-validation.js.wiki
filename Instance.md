@@ -29,7 +29,7 @@ result.password.$reset() // reset the password's status
 
 # Getters
 
-- `$message` return null or array that contains all messages returned by rule methods.
+- `$message` return array that contains all messages returned by rule methods.
 - `$hasMessage` return boolean, whether rule methods returned anything or not.
 - `$hasVerified` return boolean, whether the $verify or $verifySync is called.
 - `$isPending` return boolean, whether any async rule method waiting for response.
