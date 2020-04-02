@@ -29,9 +29,8 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-const result = schema.$verifySync(target)
-
-result.password.$getMessages()
+schema.$verifySync(target)
+schema.password.$getMessages()
 /*
 [
   [`error`, `Must be at least 6 characters long.`], 
