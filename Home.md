@@ -14,7 +14,9 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   password: {
-    $rule: startWithALetter
+    $rule: [
+      startWithALetter
+    ]
   }
 })
 
