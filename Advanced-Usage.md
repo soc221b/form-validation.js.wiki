@@ -1,6 +1,6 @@
 # Custom Message
 
-Since that you can return anything from rule method, you can return additional information from it.
+You can return anything from rule method, which means you can pass any information from it to do more things.
 
 For example, you can return the following values to determine the message is error or not:
 
