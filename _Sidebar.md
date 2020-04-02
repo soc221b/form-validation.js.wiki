@@ -3,7 +3,7 @@
 - [Schema](/iendeavor/verifier.js/wiki/Schema#)
   + [Structure](/iendeavor/verifier.js/wiki/Schema#Structure)
   + [Rule](/iendeavor/verifier.js/wiki/Schema#Rule)
-  + [Normalize](/iendeavor/verifier.js/wiki/Schema#Normalize)
+  + [Normalizer](/iendeavor/verifier.js/wiki/Schema#Normalizer)
   + [Param](/iendeavor/verifier.js/wiki/Schema#Param)
 
 - [Instance](/iendeavor/verifier.js/wiki/Instance#)
