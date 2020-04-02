@@ -10,7 +10,7 @@ The most customisable verification framework for JavaScript.
 
 💪 Written in TypeScript.
 
-0️⃣ No dependencies.
+📦 Self Sufficient.
 
 # Getting Started
 
