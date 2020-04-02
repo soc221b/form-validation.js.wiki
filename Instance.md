@@ -29,11 +29,11 @@ result.password.$reset() // reset the password's status
 
 # Getters
 
-- `$getMessages()` return null or array that contains all messages returned by rule methods.
-- `$hasMessage()` return boolean, whether rule methods returned anything or not.
-- `$hasVerified()` return boolean, whether the $verify or $verifySync is called.
-- `$isPending()` return boolean, whether any async rule method waiting for response.
-- `$getParam()` return object, the $param defined in schema.
+- `$message` return null or array that contains all messages returned by rule methods.
+- `$hasMessage` return boolean, whether rule methods returned anything or not.
+- `$hasVerified` return boolean, whether the $verify or $verifySync is called.
+- `$isPending` return boolean, whether any async rule method waiting for response.
+- `$param` return object, the $param defined in schema.
 
 ```javascript
 // custom rule functions
@@ -57,6 +57,6 @@ const schema = VerifyJs.createSchema({
 
 const result = schema.$verifySync(form)
 
-result.password.$getMessages() // [`Must be at least 6 characters long.`]
-result.password.$hasMessage() // true
+result.password.$messages // [`Must be at least 6 characters long.`]
+result.password.$hasMessage // true
 ```
