@@ -30,7 +30,7 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-const result = schema.$verifySync(target) // verify entire form
+const result = schema.$verifySync(form) // verify entire form
 result.password.$reset() // reset the password's status
 ```
 
