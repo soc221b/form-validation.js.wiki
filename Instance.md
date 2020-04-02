@@ -29,10 +29,10 @@ result.password.$reset() // reset the password's status
 
 # Getters
 
-- $getMessages()
-- $hasMessage()
-- $hasVerified()
-- $isPending()
+- `$getMessages()` return null or an array that contains all messages returned by rule methods.
+- `$hasMessage()` return boolean, whether rule methods returned anything or not.
+- `$hasVerified()` return boolean, whether the $verify or $verifySync is called.
+- `$isPending()` return boolean, whether any async rule method waiting for response.
 
 ```javascript
 // custom rule functions
