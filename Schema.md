@@ -53,30 +53,30 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   $rule: [], // for form
-  $normalize: function () {},
+  $normalizer: function () {},
   $param: {},
   $iter: {},
   whitelist: {
     $rule: [], // for form.whitelist
-    $normalize: function () {},
+    $normalizer: function () {},
     $param: {},
     $iter: {
       $rule: [], // for form.whitelist[?]
-      $normalize: function () {},
+      $normalizer: function () {},
       $param: {},
     },
     0: {
       $rule: [], // for form.whitelist[0]
-      $normalize: function () {},
+      $normalizer: function () {},
       $param: {},
       $iter: {
         $rule: [], // for form.whitelist[0].?
-        $normalize: function () {},
+        $normalizer: function () {},
         $param: {},
       },
       ip: {
         $rule: [], // for form.whitelist[0].ip
-        $normalize: function () {},
+        $normalizer: function () {},
         $param: {},
       },
     }
@@ -113,11 +113,11 @@ const schema = VerifyJs.createSchema({
 ```
 
 
-# Normalize
+# Normalizer
 
-`$normalize: function ({ value: any, path: Array<string>, param: Object }): any`
+`$normalizer: function ({ value: any, path: Array<string>, param: Object }): any`
 
-Using normalize to modify the value before verify it.
+Using normalizer to modify the value before verify it.
 
 ```javascript
 const form = {
@@ -126,7 +126,7 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   account: {
-    $normalize: function ({ value }) {
+    $normalizer: function ({ value }) {
       return value.trim()
     }
   }
