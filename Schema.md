@@ -50,17 +50,36 @@ const data = [
   'world'
 ]
 
-const schema = VerifyJs.createSchema({ // schema for data
-  $iter: {}, // schema for data[?] (i.e., data[0] and data[1])
-  0: {} // schema for data[0]
-  1: {} // schema for data[1]
+const schema = VerifyJs.createSchema({
+  $rule: [], // for data
+  $normalizer: function () {},
+  $param: {},
+  $iter: {
+    $rule: [], // for data[?]
+    $normalizer: function () {},
+    $param: {}
+  },
+  0: {
+    $rule: [], // for data[0]
+    $normalizer: function () {},
+    $param: {}
+  },
+  1: {
+    $rule: [], // for data[1]
+    $normalizer: function () {},
+    $param: {}
+  }
 })
 ```
 
 ```javascript
 const data = 'hello world'
 
-const schema = VerifyJs.createSchema({}) // schema for data
+const schema = VerifyJs.createSchema({
+  $rule: [], // for data
+  $normalizer: function () {},
+  $param: {}
+})
 ```
 
 # Rule
