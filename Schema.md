@@ -2,46 +2,6 @@
 
 Everything is pretty intuitive, verification schema is as same as the structure of data which you verify for.
 
-## Basic
-
-```javascript
-const data = 'hello world'
-
-const schema = VerifyJs.createSchema({}) // schema for data
-```
-
-## Array
-
-```javascript
-const data = [
-  'hello'
-  'world'
-]
-
-const schema = VerifyJs.createSchema({ // schema for data
-  $iter: {}, // schema for data[?] (i.e., data[0] and data[1])
-  0: {} // schema for data[0]
-  1: {} // schema for data[1]
-})
-```
-
-## Object
-
-```javascript
-const data = {
-  hello: 'world'
-  world: 'hello'
-}
-
-const schema = VerifyJs.createSchema({ // schema for data
-  $iter: {}, // schema for data.? (i.e., data.hello and data.world)
-  hello: {} // schema for data.hello
-  world: {} // schema for data.world
-})
-```
-
-## Full Example
-
 ```javascript
 const form = {
   whitelist: [
@@ -82,6 +42,25 @@ const schema = VerifyJs.createSchema({
     }
   }
 })
+```
+
+```javascript
+const data = [
+  'hello'
+  'world'
+]
+
+const schema = VerifyJs.createSchema({ // schema for data
+  $iter: {}, // schema for data[?] (i.e., data[0] and data[1])
+  0: {} // schema for data[0]
+  1: {} // schema for data[1]
+})
+```
+
+```javascript
+const data = 'hello world'
+
+const schema = VerifyJs.createSchema({}) // schema for data
 ```
 
 # Rule
