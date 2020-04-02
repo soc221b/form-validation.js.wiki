@@ -1,6 +1,6 @@
 # Structure
 
-Everything is pretty intuitive, verification schema is as same as the structure of data which you verify for.
+Everything is pretty intuitive and reasonable, verification schema is as same as the structure of data which you verify for.
 
 ```javascript
 const form = {
