@@ -20,7 +20,7 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-const result = schema.$verifySync(form)
-result.$hasMessage() // true
-result.$getMessages() // ['Must start with a letter.']
+schema.$verifySync(form)
+schema.$hasMessage() // true
+schema.$getMessages() // ['Must start with a letter.']
 ```
