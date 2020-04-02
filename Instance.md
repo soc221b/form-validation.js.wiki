@@ -66,7 +66,7 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-const result = schema.$verifySync(target)
+const result = schema.$verifySync(form)
 
 result.password.$getMessages() // [`Must be at least 6 characters long.`, `Must start with a letter.`]
 result.password.$hasMessage() // true
