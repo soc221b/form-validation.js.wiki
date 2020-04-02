@@ -32,6 +32,7 @@ result.password.$reset() // reset the password's status
 - $getMessages()
 - $hasMessage()
 - $hasVerified()
+- $isPending()
 
 ```javascript
 // custom rule functions
