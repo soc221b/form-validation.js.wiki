@@ -143,7 +143,7 @@ Sometimes you may need to pass something to rule methods to override default beh
 
 ```javascript
 const minlength = length => ({ value, param}) => {
-  const language = param.messageLanguage || currentLanguage
+  const language = param.language || currentLanguage
 
   if (value.length < length) {
     return translate(`Must be at least {length} characters long.`, { length, language })
@@ -157,7 +157,7 @@ const form = {
 const schema = VerifyJs.createSchema({
   password: {
     $param: {
-      messageLanguage: 'en-US'
+      language: 'en-US'
     },
     $rule: minLength(6)
   }
