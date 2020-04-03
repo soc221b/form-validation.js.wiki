@@ -177,9 +177,9 @@ const schema = VerifyJs.createSchema({
 
 # Typeof
 
-Sometimes your data may be multiple types. In this case, you can define typeof explicitly:
-
 `$typeof: String | Function`
+
+In case of that your data has multiple types, you can define typeof explicitly:
 
 ```javascript
 const form1 = {
