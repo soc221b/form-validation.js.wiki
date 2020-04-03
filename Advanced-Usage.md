@@ -38,3 +38,30 @@ schema.password.$getMessages()
 ]
 */
 ```
+
+# Scope
+
+You can use `this` accessing the target data in `$rule`, `$normalizer` and `$if`.
+
+```javascript
+const sameAs = anotherPath => function ({ value, param }) {
+  const anotherValue = anotherPath.reduce((another, key) => another[key], this)
+  if (value !== anotherValue) {
+    return `The value should be same as ${param.field}`
+  }
+}
+
+const form = {
+  password: '123',
+  confirmPassword: '456',
+}
+
+const schema = VerifyJs.createSchema({
+  confirmPassword: {
+    $param: {
+      field: 'Password'
+    },
+    $rule: sameAs('password')
+  }
+})
+```
