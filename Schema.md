@@ -175,13 +175,9 @@ const schema = VerifyJs.createSchema({
 })
 ```
 
-# ToStringOf
+# If
 
-`$toStringOf: String | Function`
-
-You can define `$toStringOf` explicitly in case you have multiple types of same field:
-
-https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/toString
+`$if: Function`
 
 ```javascript
 const form1 = {
@@ -197,7 +193,7 @@ const form2 = {
 const schema = VerifyJs.createSchema({
   ip: [
     {
-      $toStringOf: '[object Array]',
+      $if: ({ value }) => Array.isArray(value),
       $rule: minLength(1),
       $iter: {
         $rule: ipAddress
