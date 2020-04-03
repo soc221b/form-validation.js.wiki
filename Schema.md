@@ -114,7 +114,7 @@ const schema = VerifyJs.createSchema({
 
 `$normalizer: function ({ value: any, key: string, path: Array<string>, param: Object }): any`
 
-Using normalizer to modify the value before verify it.
+The value will be normalized before verification.
 
 ```javascript
 const minlength = length => ({ value }) => {
@@ -139,7 +139,7 @@ const schema = VerifyJs.createSchema({
 
 `$param: Object`
 
-Sometimes you may need to pass something to rule methods to override default behavior.
+You may need to pass something to rule methods or others to override default behavior.
 
 ```javascript
 const minlength = length => ({ value, param}) => {
@@ -168,7 +168,7 @@ const schema = VerifyJs.createSchema({
 
 `$if: function ({ value: any, key: string, path: Array<string>, param: Object }): boolean`
 
-This feature would be useful if your field has dynamic structure.
+For example, this feature would be useful if your field has dynamic structure.
 
 ```javascript
 const form1 = {
