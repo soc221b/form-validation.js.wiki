@@ -185,45 +185,27 @@ https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects
 
 ```javascript
 const form1 = {
-  whitelist: [
-    {
-      remark: 'google',
-      ip: [
-        '8.8.8.8'
-      ]
-    }
-  ]
-}
-
-const form2 = {
-  whitelist: [
+  ip: [
     '8.8.8.8'
   ]
 }
 
+const form2 = {
+  ip: '8.8.8.8'
+}
+
 const schema = VerifyJs.createSchema({
-  whitelist: [
+  ip: [
     {
-      $toStringOf: '[object Object]',
-      0: {
-        $rule: requiredField('ip'),
-        remark: {
-          $rule: maxLength(256)
-        },
-        ip: {
-          $rule: minLength(1),
-          $iter: {
-            $rule: ipAddress
-          }
-        }
-      }
-    },
-    {
-      // else
+      $toStringOf: '[object Array]',
       $rule: minLength(1),
       $iter: {
         $rule: ipAddress
       }
+    },
+    {
+      // else
+      $rule: ipAddress
     ]
   ]
 })
