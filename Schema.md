@@ -2,83 +2,117 @@
 
 Everything is pretty intuitive and reasonable, verification schema is as same as the structure of data which you verify for.
 
+## Non-Array, Non-Object
+
+```javascript
+const password = '123'
+
+const schema = VerifyJs.createSchema({
+  $rule: [], // for password
+  $normalizer: function () {},
+  $param: {}
+})
+```
+
+## Array
+
+```javascript
+const passwords = [
+  '123'
+  '456'
+]
+
+const schema = VerifyJs.createSchema({
+  $rule: [], // for passwords
+  $normalizer: function () {},
+  $param: {},
+  $iter: {
+    $rule: [], // for passwords[?]
+    $normalizer: function () {},
+    $param: {}
+  },
+  0: {
+    $rule: [], // for passwords[0]
+    $normalizer: function () {},
+    $param: {}
+  }
+})
+```
+
+## Object
+
 ```javascript
 const form = {
-  whitelist: [
-    {
-      ip: '1.2.3.4',
-    }
-  ]
+  password: '123'
 }
 
 const schema = VerifyJs.createSchema({
   $rule: [], // for form
   $normalizer: function () {},
   $param: {},
+  $iter: {
+    $rule: [], // for form.?
+    $normalizer: function () {},
+    $param: {}
+  },
+  password: {
+    $rule: [], // for form.password
+    $normalizer: function () {},
+    $param: {}
+  }
+})
+```
+
+## Full example
+```javascript
+const form = {
+  password: '123',
+  whitelist: [
+    {
+      ip: '1.2.3.4'
+    }
+  ]
+}
+
+const schema = VerifyJs.createSchema({
+  $rule: [],
+  $normalizer: function () {},
+  $param: {},
   $iter: {},
+
+  password: {
+    $rule: [],
+    $normalizer: function () {},
+    $param: {}
+  },
+
   whitelist: {
-    $rule: [], // for form.whitelist
+    $rule: [],
     $normalizer: function () {},
     $param: {},
     $iter: {
-      $rule: [], // for form.whitelist[?]
+      $rule: [],
       $normalizer: function () {},
       $param: {},
     },
+
     0: {
-      $rule: [], // for form.whitelist[0]
+      $rule: [],
       $normalizer: function () {},
       $param: {},
       $iter: {
-        $rule: [], // for form.whitelist[0].?
+        $rule: [],
         $normalizer: function () {},
         $param: {},
       },
+
       ip: {
-        $rule: [], // for form.whitelist[0].ip
+        $rule: [],
         $normalizer: function () {},
         $param: {},
       },
     }
   }
-})
-```
-
-```javascript
-const data = [
-  'hello'
-  'world'
-]
-
-const schema = VerifyJs.createSchema({
-  $rule: [], // for data
-  $normalizer: function () {},
-  $param: {},
-  $iter: {
-    $rule: [], // for data[?]
-    $normalizer: function () {},
-    $param: {}
-  },
-  0: {
-    $rule: [], // for data[0]
-    $normalizer: function () {},
-    $param: {}
-  },
-  1: {
-    $rule: [], // for data[1]
-    $normalizer: function () {},
-    $param: {}
-  }
-})
-```
-
-```javascript
-const data = 'hello world'
-
-const schema = VerifyJs.createSchema({
-  $rule: [], // for data
-  $normalizer: function () {},
-  $param: {}
 })
 ```
 
