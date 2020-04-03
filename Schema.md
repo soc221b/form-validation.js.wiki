@@ -181,6 +181,8 @@ const schema = VerifyJs.createSchema({
 
 You can define `$toStringOf` explicitly in case you have multiple types of same field:
 
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/toString
+
 ```javascript
 const form1 = {
   whitelist: [
@@ -202,7 +204,7 @@ const form2 = {
 const schema = VerifyJs.createSchema({
   whitelist: [
     {
-      $toStringOf: '[object Array]',
+      $toStringOf: '[object Object]',
       0: {
         $rule: requiredField('ip'),
         remark: {
@@ -217,6 +219,7 @@ const schema = VerifyJs.createSchema({
       }
     },
     {
+      // else
       $rule: minLength(1),
       $iter: {
         $rule: ipAddress
