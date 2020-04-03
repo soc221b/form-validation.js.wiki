@@ -16,9 +16,9 @@ The most customizable verification framework for JavaScript.
 
 ```javascript
 // custom rules
-const startWithALetter = ({ value, key, path, param }) => {
-  if (/^[a-zA-Z]/.test(value) === false) {
-    return `Must start with a letter.`
+const minlength = length => ({ value }) => {
+  if (value.length < length) {
+    return `Must be at least ${length} characters long.`
   }
 }
 
@@ -29,12 +29,12 @@ const form = {
 const schema = VerifyJs.createSchema({
   password: {
     $rule: [
-      startWithALetter
+      minlength(6)
     ]
   }
 })
 
 schema.$verifySync(form)
 schema.$hasMessage // true
-schema.$message // ['Must start with a letter.']
+schema.$message // ['Must be at least 6 characters long.']
 ```
