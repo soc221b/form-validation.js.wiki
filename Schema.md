@@ -168,6 +168,8 @@ const schema = VerifyJs.createSchema({
 
 `$if: function ({ value: any, key: string, path: Array<string>, param: Object }): boolean`
 
+This feature would be useful if your field has dynamic structure.
+
 ```javascript
 const form1 = {
   ip: [
