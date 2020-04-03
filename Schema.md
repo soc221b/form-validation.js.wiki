@@ -8,9 +8,7 @@ Everything is pretty intuitive and reasonable, verification schema is as same as
 const password = '123'
 
 const schema = VerifyJs.createSchema({
-  $rule: () => {}, // for password
-  $normalizer: () => {},
-  $param: {}
+  $rule: () => {} // for password
 })
 ```
 
@@ -24,17 +22,11 @@ const passwords = [
 
 const schema = VerifyJs.createSchema({
   $rule: () => {}, // for passwords
-  $normalizer: () => {},
-  $param: {},
   $iter: {
-    $rule: () => {}, // for passwords[?]
-    $normalizer: () => {},
-    $param: {}
+    $rule: () => {} // for passwords[?]
   },
   0: {
-    $rule: () => {}, // for passwords[0]
-    $normalizer: () => {},
-    $param: {}
+    $rule: () => {} // for passwords[0]
   }
 })
 ```
@@ -48,17 +40,11 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   $rule: () => {}, // for form
-  $normalizer: () => {},
-  $param: {},
   $iter: {
-    $rule: () => {}, // for form.?
-    $normalizer: () => {},
-    $param: {}
+    $rule: () => {} // for form.?
   },
   password: {
-    $rule: () => {}, // for form.password
-    $normalizer: () => {},
-    $param: {}
+    $rule: () => {} // for form.password
   }
 })
 ```
@@ -131,12 +117,19 @@ const schema = VerifyJs.createSchema({
 Using normalizer to modify the value before verify it.
 
 ```javascript
+const minlength = length => ({ value }) => {
+  if (value.length < length) {
+    return `Must be at least ${length} characters long.`
+  }
+}
+
 const form = {
-  account: '  123'
+  password: '123   '
 }
 
 const schema = VerifyJs.createSchema({
-  account: {
+  password: {
+    $rule: minLength(6),
     $normalizer: ({ value }) => value.trim()
   }
 })
