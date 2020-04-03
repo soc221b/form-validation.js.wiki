@@ -28,9 +28,7 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   password: {
-    $rule: [
-      minlength(6)
-    ]
+    $rule: minlength(6)
   }
 })
 
