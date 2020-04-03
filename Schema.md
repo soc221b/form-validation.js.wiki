@@ -8,7 +8,7 @@ Everything is pretty intuitive and reasonable, verification schema is as same as
 const password = '123'
 
 const schema = VerifyJs.createSchema({
-  $rule: [], // for password
+  $rule: () => {}, // for password
   $normalizer: () => {},
   $param: {}
 })
@@ -23,16 +23,16 @@ const passwords = [
 ]
 
 const schema = VerifyJs.createSchema({
-  $rule: [], // for passwords
+  $rule: () => {}, // for passwords
   $normalizer: () => {},
   $param: {},
   $iter: {
-    $rule: [], // for passwords[?]
+    $rule: () => {}, // for passwords[?]
     $normalizer: () => {},
     $param: {}
   },
   0: {
-    $rule: [], // for passwords[0]
+    $rule: () => {}, // for passwords[0]
     $normalizer: () => {},
     $param: {}
   }
@@ -47,16 +47,16 @@ const form = {
 }
 
 const schema = VerifyJs.createSchema({
-  $rule: [], // for form
+  $rule: () => {}, // for form
   $normalizer: () => {},
   $param: {},
   $iter: {
-    $rule: [], // for form.?
+    $rule: () => {}, // for form.?
     $normalizer: () => {},
     $param: {}
   },
   password: {
-    $rule: [], // for form.password
+    $rule: () => {}, // for form.password
     $normalizer: () => {},
     $param: {}
   }
@@ -166,9 +166,7 @@ const schema = VerifyJs.createSchema({
     $param: {
       messageLanguage: 'en-US'
     },
-    $rule: [
-      minLength
-    ]
+    $rule: minLength(6)
   }
 })
 ```
