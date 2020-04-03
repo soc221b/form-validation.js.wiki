@@ -66,51 +66,29 @@ const schema = VerifyJs.createSchema({
 ## Full example
 ```javascript
 const form = {
-  password: '123',
   whitelist: [
     {
-      ip: '1.2.3.4'
+      remark: 'google',
+      ip: [
+        '8.8.8.8'
+      ]
     }
   ]
 }
 
 const schema = VerifyJs.createSchema({
-  $rule: [],
-  $normalizer: function () {},
-  $param: {},
-  $iter: {},
-
-  password: {
-    $rule: [],
-    $normalizer: function () {},
-    $param: {}
-  },
-
   whitelist: {
-    $rule: [],
-    $normalizer: function () {},
-    $param: {},
-    $iter: {
-      $rule: [],
-      $normalizer: function () {},
-      $param: {},
-    },
-
     0: {
-      $rule: [],
-      $normalizer: function () {},
-      $param: {},
-      $iter: {
-        $rule: [],
-        $normalizer: function () {},
-        $param: {},
+      $rule: requiredField('ip'),
+      remark: {
+        $rule: maxLength(256)
       },
-
       ip: {
-        $rule: [],
-        $normalizer: function () {},
-        $param: {},
-      },
+        $rule: minLength(1),
+        $iter: {
+          $rule: ipAddress,
+        },
+      }
     }
   }
 })
