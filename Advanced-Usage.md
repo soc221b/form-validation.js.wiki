@@ -5,7 +5,7 @@ You can return anything from rule methods, which also means you have full contro
 For example, you can return the following values to determine the message is error or not:
 
 ```javascript
-const minlength => length => ({ value }) => {
+const minlength = length => ({ value }) => {
   if (value.length < length) {
     return [`error`, `Must be at least ${length} characters long.`]
   }
