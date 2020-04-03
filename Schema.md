@@ -84,9 +84,9 @@ const schema = VerifyJs.createSchema({
 
 # Rule
 
-`$rule: function ({ value: any, path: Array<string>, param: Object }): any`
+`$rule: function ({ value: any, key: string, path: Array<string>, param: Object }): any`
 
-`$rule: Array<function ({ value: any, path: Array<string>, param: Object }): any>`
+`$rule: Array<function ({ value: any, key: string, path: Array<string>, param: Object }): any>`
 
 Except for the `undefined`, Anything is returned from rule methods that will be passed to the [`getMessages`](/iendeavor/verifier.js/wiki/Instance#Getters) getter.
 
@@ -113,7 +113,7 @@ const schema = VerifyJs.createSchema({
 
 # Normalizer
 
-`$normalizer: function ({ value: any, path: Array<string>, param: Object }): any`
+`$normalizer: function ({ value: any, key: string, path: Array<string>, param: Object }): any`
 
 Using normalizer to modify the value before verify it.
 
