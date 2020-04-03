@@ -175,7 +175,7 @@ const schema = VerifyJs.createSchema({
 })
 ```
 
-# toStringOf
+# ToStringOf
 
 `$toStringOf: String | Function`
 
