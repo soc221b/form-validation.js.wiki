@@ -5,7 +5,7 @@
 - `$reset(): void`
 
 ```javascript
-const minlength => length => ({ value }) => {
+const minlength = length => ({ value }) => {
   if (value.length < length) {
     return `Must be at least ${length} characters long.`
   }
@@ -37,7 +37,7 @@ schema.password.$reset() // reset the password
 
 ```javascript
 // custom rule functions
-const minlength => length => ({ value }) => {
+const minlength = length => ({ value }) => {
   if (value.length < length) {
     return `Must be at least ${length} characters long.`
   }
