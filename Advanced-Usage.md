@@ -47,7 +47,7 @@ Every `$rule` function, `$normalizer` and `$if` will be bind to the target data.
 const sameAs = anotherPath => function ({ value, param }) {
   const anotherValue = anotherPath.reduce((another, key) => another[key], this)
   if (value !== anotherValue) {
-    return `The value should be same as ${param.field}`
+    return `This value should be same as ${param.field}`
   }
 }
 
