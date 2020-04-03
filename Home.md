@@ -16,7 +16,7 @@ The most customisable verification framework for JavaScript.
 
 ```javascript
 // custom rules
-const startWithALetter = ({ value }) => {
+const startWithALetter = ({ value, key, path, param }) => {
   if (/^[a-zA-Z]/.test(value) === false) {
     return `Must start with a letter.`
   }
