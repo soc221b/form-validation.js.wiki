@@ -9,7 +9,7 @@ const password = '123'
 
 const schema = VerifyJs.createSchema({
   $rule: [], // for password
-  $normalizer: function () {},
+  $normalizer: () => {},
   $param: {}
 })
 ```
@@ -24,16 +24,16 @@ const passwords = [
 
 const schema = VerifyJs.createSchema({
   $rule: [], // for passwords
-  $normalizer: function () {},
+  $normalizer: () => {},
   $param: {},
   $iter: {
     $rule: [], // for passwords[?]
-    $normalizer: function () {},
+    $normalizer: () => {},
     $param: {}
   },
   0: {
     $rule: [], // for passwords[0]
-    $normalizer: function () {},
+    $normalizer: () => {},
     $param: {}
   }
 })
@@ -48,16 +48,16 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   $rule: [], // for form
-  $normalizer: function () {},
+  $normalizer: () => {},
   $param: {},
   $iter: {
     $rule: [], // for form.?
-    $normalizer: function () {},
+    $normalizer: () => {},
     $param: {}
   },
   password: {
     $rule: [], // for form.password
-    $normalizer: function () {},
+    $normalizer: () => {},
     $param: {}
   }
 })
@@ -137,9 +137,7 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   account: {
-    $normalizer: function ({ value }) {
-      return value.trim()
-    }
+    $normalizer: ({ value }) => value.trim()
   }
 })
 ```
