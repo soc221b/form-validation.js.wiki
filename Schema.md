@@ -175,11 +175,11 @@ const schema = VerifyJs.createSchema({
 })
 ```
 
-# Typeof
+# toStringOf
 
-`$typeof: String | Function`
+`$toStringOf: String | Function`
 
-You can define `$typeof` explicitly in case you have multiple types of same field:
+You can define `$toStringOf` explicitly in case you have multiple types of same field:
 
 ```javascript
 const form1 = {
@@ -202,7 +202,7 @@ const form2 = {
 const schema = VerifyJs.createSchema({
   whitelist: [
     {
-      $typeof: value => Array.isArray(value),
+      $toStringOf: '[object Array]',
       0: {
         $rule: requiredField('ip'),
         remark: {
