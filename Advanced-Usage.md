@@ -41,7 +41,7 @@ schema.password.$getMessages()
 
 # Scope
 
-You can use `this` accessing the target data in `$rule`, `$normalizer` and `$if`.
+Every `$rule` function, `$normalizer` and `$if` will be bind to the target data.
 
 ```javascript
 const sameAs = anotherPath => function ({ value, param }) {
@@ -64,4 +64,6 @@ const schema = VerifyJs.createSchema({
     $rule: sameAs('password')
   }
 })
+
+schema.$verifySync(form)
 ```
