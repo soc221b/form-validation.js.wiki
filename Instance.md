@@ -36,7 +36,6 @@ schema.password.$reset() // reset the password
 - `$param: Object` the $param defined in schema.
 
 ```javascript
-// custom rule functions
 const minlength = length => ({ value }) => {
   if (value.length < length) {
     return `Must be at least ${length} characters long.`
