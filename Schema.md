@@ -177,7 +177,7 @@ const schema = VerifyJs.createSchema({
 
 # If
 
-`$if: Function`
+`$if: function ({ value: any, key: string, path: Array<string>, param: Object }): boolean`
 
 ```javascript
 const form1 = {
