@@ -91,9 +91,9 @@ const schema = VerifyJs.createSchema({
 Except for the `undefined`, Anything is returned from rule methods that will be passed to the [`getMessages`](/iendeavor/verifier.js/wiki/Instance#Getters) getter.
 
 ```javascript
-const startWithALetter = ({value}) => {
-  if (/^[a-zA-Z]/.test(value) === false) {
-    return `Must start with a letter.`
+const minlength => length => value => {
+  if (value.length < length) {
+    return `Must be at least ${length} characters long.`
   }
 }
 
@@ -104,7 +104,7 @@ const form = {
 const schema = VerifyJs.createSchema({
   password: {
     $rule: [
-      startWithALetter
+      minLength(6)
     ]
   }
 })
@@ -138,11 +138,11 @@ const schema = VerifyJs.createSchema({
 Sometimes you may need to pass something to rule methods to override default behavior.
 
 ```javascript
-const startWithALetter = ({ value, param }) => {
+const minlength => length => ({ value, param}) => {
   const language = param.messageLanguage || currentLanguage
 
-  if (/^[a-zA-Z]/.test(value) === false) {
-    return translate(`Must start with a letter.`, { language })
+  if (value.length < length) {
+    return translate(`Must be at least {length} characters long.`, { length, language })
   }
 }
 
@@ -156,7 +156,7 @@ const schema = VerifyJs.createSchema({
       messageLanguage: 'en-US'
     },
     $rule: [
-      startWithALetter
+      minLength
     ]
   }
 })
