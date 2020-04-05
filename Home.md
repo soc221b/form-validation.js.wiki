@@ -2,15 +2,15 @@ The most customizable verification framework for JavaScript.
 
 # Feature
 
-🎯 Intuitive APIs.
+Intuitive APIs. 🎯
 
-⌚️ Asynchronous Rules Support.
+Asynchronous Rules Support.
 
-🌐 Full-custom Message Support.
+Full-custom Message Support.
 
-💪 Written in TypeScript.
+Written in TypeScript. 💪
 
-📦 Self Sufficient.
+Self Sufficient.
 
 # Getting Started
 
