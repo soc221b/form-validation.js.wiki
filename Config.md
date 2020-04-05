@@ -12,7 +12,7 @@ VerifierJs.config({
 
 # Local Config
 
-You can override default config for any schema.
+You can override global config for any schema.
 
 ```
 VerifierJs.createSchema({
