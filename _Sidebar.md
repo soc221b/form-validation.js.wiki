@@ -1,5 +1,7 @@
 - [Home](/iendeavor/verifier.js/wiki#)
-
+  + [Feature](https://github.com/iendeavor/verifier.js/wiki#feature)
+  + [Getting Starts](https://github.com/iendeavor/verifier.js/wiki#getting-starts)
+  + [No Built-in Rules](https://github.com/iendeavor/verifier.js/wiki#no-built-in-rules)
 - [Schema](/iendeavor/verifier.js/wiki/schema#)
   + [Structure](/iendeavor/verifier.js/wiki/schema#structure)
   + [Rule](/iendeavor/verifier.js/wiki/schema#rule)
