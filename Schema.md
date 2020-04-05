@@ -2,17 +2,17 @@
 
 Everything is pretty intuitive and reasonable, verification schema is as same as the structure of data which you verify for.
 
-## Non-Array, Non-Object
-
 ```javascript
 const password = '123'
 
-const schema = VerifyJs.createSchema({
-  $rule: () => {} // for password
-})
+const schema = VerifyJs.createSchema(
+  { // for password
+    $rule: ...,
+    $param: ...,
+    ...
+  }
+)
 ```
-
-## Array
 
 ```javascript
 const passwords = [
@@ -20,65 +20,47 @@ const passwords = [
   '456'
 ]
 
-const schema = VerifyJs.createSchema({
-  $rule: () => {}, // for passwords
-  $iter: {
-    $rule: () => {} // for passwords[?]
-  },
-  0: {
-    $rule: () => {} // for passwords[0]
+const schema = VerifyJs.createSchema(
+  { // for passwords
+    $rule: ...,
+    $param: ...,
+    ...,
+    $iter: { // for passwords[?]
+      $rule: ...,
+      $param: ...,
+      ...
+    },
+    0: { // for passwords[0]
+      $rule: ...,
+      $param: ...,
+      ...
+    }
   }
-})
+)
 ```
-
-## Object
 
 ```javascript
 const form = {
   password: '123'
 }
 
-const schema = VerifyJs.createSchema({
-  $rule: () => {}, // for form
-  $iter: {
-    $rule: () => {} // for form.?
-  },
-  password: {
-    $rule: () => {} // for form.password
-  }
-})
-```
-
-## Full example
-
-```javascript
-const form = {
-  whitelist: [
-    {
-      remark: 'google',
-      ip: [
-        '8.8.8.8'
-      ]
-    }
-  ]
-}
-
-const schema = VerifyJs.createSchema({
-  whitelist: {
-    0: {
-      $rule: requiredField('ip'),
-      remark: {
-        $rule: maxLength(256)
-      },
-      ip: {
-        $rule: minLength(1),
-        $iter: {
-          $rule: ipAddress,
-        },
-      }
+const schema = VerifyJs.createSchema(
+  { // for form
+    $rule: ...,
+    $param: ...,
+    ...,
+    $iter: { // for form.?
+      $rule: ...,
+      $param: ...,
+      ...
+    },
+    password: { // for form.password
+      $rule: ...,
+      $param: ...,
+      ...
     }
   }
-})
+)
 ```
 
 # Rule
