@@ -68,7 +68,8 @@ const schema = VerifyJs.createSchema(
 `$rule: Rule`
 
 ```typescript
-type FunctionRule = ({ value, key, path, param }: { value: any, key: string, path: Array<string>, param: Object }) => any
+type ParamRule = { value: any, key: string, path: Array<string>, param: Object }
+type FunctionRule = ({ value, key, path, param }: ParamRule) => any
 type ArrayRule = Array<FunctionRule>
 type ObjectRule = { $bail: Rule } | { $series: Rule } | { $parallel: Rule }
 
@@ -99,7 +100,12 @@ const schema = VerifyJs.createSchema({
 
 # Normalizer
 
-`$normalizer: function ({ value: any, key: string, path: Array<string>, param: Object }): any`
+`$normalizer: FunctionRule`
+
+```typescript
+type ParamRule = { value: any, key: string, path: Array<string>, param: Object }
+type FunctionRule = ({ value, key, path, param }: ParamRule) => any
+```
 
 The value will be normalized before verification.
 
@@ -153,7 +159,12 @@ const schema = VerifyJs.createSchema({
 
 # If
 
-`$if: function ({ value: any, key: string, path: Array<string>, param: Object }): boolean`
+`$if: FunctionRule`
+
+```typescript
+type ParamRule = { value: any, key: string, path: Array<string>, param: Object }
+type FunctionRule = ({ value, key, path, param }: ParamRule) => any
+```
 
 For example, this feature would be useful if your field has dynamic structure.
 
