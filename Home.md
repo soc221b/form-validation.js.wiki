@@ -37,7 +37,7 @@ schema.$hasMessage // true
 schema.$message // ['Must be at least 6 characters long.']
 ```
 
-# No built-in rules
+# No Built-in Rules
 
 There is no best way to implement the rules for every projects.
 
