@@ -70,11 +70,7 @@ const schema = VerifyJs.createSchema(
 ```typescript
 type FunctionRule = ({ value, key, path, param }: { value: any, key: string, path: Array<string>, param: Object }) => any
 type ArrayRule = Array<FunctionRule>
-interface ObjectRule {
-  $bail?: FunctionRule | ArrayRule | ObjectRule,
-  $series?: FunctionRule | ArrayRule | ObjectRule,
-  $parallel?: FunctionRule | ArrayRule | ObjectRule,
-}
+type ObjectRule = { $bail: Rule } | { $series: Rule } | { $parallel: Rule }
 
 type Rule = FunctionRule | ArrayRule | ObjectRule
 ```
