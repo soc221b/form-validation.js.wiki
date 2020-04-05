@@ -65,9 +65,19 @@ const schema = VerifyJs.createSchema(
 
 # Rule
 
-`$rule: function ({ value: any, key: string, path: Array<string>, param: Object }): any`
+`$rule: Rule`
 
-`$rule: Array<function ({ value: any, key: string, path: Array<string>, param: Object }): any>`
+```typescript
+type FunctionRule = ({ value, key, path, param }: { value: any, key: string, path: Array<string>, param: Object }) => any
+type ArrayRule = Array<FunctionRule>
+interface ObjectRule {
+  $bail?: FunctionRule | ArrayRule | ObjectRule,
+  $series?: FunctionRule | ArrayRule | ObjectRule,
+  $parallel?: FunctionRule | ArrayRule | ObjectRule,
+}
+
+type Rule = FunctionRule | ArrayRule | ObjectRule
+```
 
 Except for the `undefined`, Anything is returned from rule methods that will be passed to the [`getMessages`](/iendeavor/verifier.js/wiki/instance#getters) getter.
 
@@ -90,7 +100,6 @@ const schema = VerifyJs.createSchema({
   }
 })
 ```
-
 
 # Normalizer
 
