@@ -68,7 +68,7 @@ const schema = VerifyJs.createSchema(
 `$rule: Rule`
 
 ```typescript
-type ParamRule = { value: any, key: string, path: Array<string>, param: Object }
+type ParamRule = { value?: any, key?: string, path?: Array<string>, param?: Object }
 type FunctionRule = ({ value, key, path, param }: ParamRule) => any
 type ArrayRule = Array<FunctionRule>
 type ObjectRule = { $bail: Rule } | { $series: Rule } | { $parallel: Rule }
@@ -103,7 +103,7 @@ const schema = VerifyJs.createSchema({
 `$normalizer: FunctionRule`
 
 ```typescript
-type ParamRule = { value: any, key: string, path: Array<string>, param: Object }
+type ParamRule = { value?: any, key?: string, path?: Array<string>, param?: Object }
 type FunctionRule = ({ value, key, path, param }: ParamRule) => any
 ```
 
@@ -162,7 +162,7 @@ const schema = VerifyJs.createSchema({
 `$if: FunctionRule`
 
 ```typescript
-type ParamRule = { value: any, key: string, path: Array<string>, param: Object }
+type ParamRule = { value?: any, key?: string, path?: Array<string>, param?: Object }
 type FunctionRule = ({ value, key, path, param }: ParamRule) => any
 ```
 
