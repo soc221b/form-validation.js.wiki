@@ -1,6 +1,6 @@
 # Global Config
 
-The following is all config list(and its default values).
+The following is all configs(and its default values).
 
 ```
 VerifierJs.config({
