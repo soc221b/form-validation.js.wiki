@@ -36,3 +36,36 @@ schema.$verifySync(form)
 schema.$hasMessage // true
 schema.$message // ['Must be at least 6 characters long.']
 ```
+
+# No built-in rules
+
+There is no best way to implement the rules for every projects.
+
+For example, should we verify `form.interests` in the following situation? It's up to you.
+
+```javascript
+const minLengthA = length => ({ value }) => {
+  if (value.length < length) {
+    return `This field should contains at least ${length} thing(s).`
+  }
+}
+
+const minLengthB = length => ({ value }) => {
+  if (value.length !== 0 && value.length < length) {
+    return `This field should contains at least ${length} thing(s).`
+  }
+}
+
+const form = {
+  name: 'Herbert',
+  interests: [],
+}
+
+const schema = VerifyJs.createSchema({
+  interests: {
+    $rule: {
+      minLength(3), // [] or [`This field should contains at least 3 thing(s).`]
+    }
+  }
+})
+```
