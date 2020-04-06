@@ -1,8 +1,8 @@
 # Custom Message
 
-You can return anything from rule methods, which also means you have full control of the messages.
+You can return anything from rule methods, which also means you have full control of the `$messages`.
 
-For example, you can return the following values to determine the message is error or not:
+For example, you can return the following values to determine the `$messages` is error or not:
 
 ```javascript
 const minlength = length => ({ value }) => {
@@ -30,7 +30,7 @@ const schema = VerifyJs.createSchema({
 })
 
 schema.$verifySync(target)
-schema.password.$getMessages()
+schema.password.$messages()
 /*
 [
   [`error`, `Must be at least 6 characters long.`], 
