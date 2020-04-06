@@ -206,7 +206,7 @@ const schema = VerifyJs.createSchema({
       }
     },
     {
-      // else
+      $if: () => true,
       $rule: ipAddress
     }
   ]
