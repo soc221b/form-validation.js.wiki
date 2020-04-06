@@ -195,7 +195,3 @@ const schema = VerifyJs.createSchema({
   ]
 })
 ```
-
-# Config
-
-`$config`: see [Local Config](/iendeavor/verifier.js/wiki/config#local-config)
