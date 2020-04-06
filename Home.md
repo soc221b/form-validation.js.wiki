@@ -60,7 +60,7 @@ const minLengthB = length => ({ value }) => {
 
 const form = {
   name: 'Herbert',
-  interests: [], // given empty array
+  interests: [], // given an empty array
 }
 
 const schema = VerifyJs.createSchema({
