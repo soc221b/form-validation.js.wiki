@@ -10,17 +10,15 @@ type FunctionRule = ({ value, key, path, param }: Param) => any
 type ArrayRule = Array<FunctionRule>
 type ObjectRule = { $bail: Rule } | { $series: Rule } | { $parallel: Rule }
 type Rule = FunctionRule | ArrayRule | ObjectRule
-
 type Normalizer = ({ value, key, path, param }: Param) => any
-
 type If = ({ value, key, path, param }: Param) => boolean
 
 type Schema = Partial<{
   $rule: Rule
   $normalizer: Normalizer
-  $param: Object
   $if: If
-  [key: string]: Schema | Rule | Normalizer | Object | If
+  $param: Object
+  [key: string]: Partial<Schema> | Rule | Normalizer | If | Omit<Object, 'param'>
 }>
 ```
 
