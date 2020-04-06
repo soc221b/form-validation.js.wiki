@@ -4,14 +4,12 @@
 
 `VerifierJs.createSchema(schema: Schema)`
 
-Those type not defined are showing in its section:
-
 ```typescript
 type Schema = Partial<{
-  $rule: Rule
-  $normalizer: Normalizer
-  $if: If
-  $param: Object
+  $rule: Rule // see Rule section
+  $normalizer: Normalizer // see Normalizer section
+  $if: If // see If section
+  $param: Object // see Param section
 }> | {
   [key: string]: Schema
 }
