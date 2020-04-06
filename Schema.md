@@ -65,6 +65,8 @@ const schema = VerifyJs.createSchema(
 
 # Rule
 
+## Definition
+
 `$rule: Rule`
 
 ```typescript
@@ -77,6 +79,8 @@ type Rule = FunctionRule | ArrayRule | ObjectRule
 ```
 
 Except for the `undefined`, Anything is returned from rule methods that will be passed to the [`message`](/iendeavor/verifier.js/wiki/instance#getters) getter.
+
+## Example
 
 ```javascript
 const minlength = length => ({ value }) => {
@@ -100,14 +104,17 @@ const schema = VerifyJs.createSchema({
 
 # Normalizer
 
+## Definition
+
 `$normalizer: FunctionRule`
 
 ```typescript
 type ParamRule = { value?: any, key?: string, path?: Array<string>, param?: Object }
 type FunctionRule = ({ value, key, path, param }: ParamRule) => any
 ```
-
 The value will be normalized before verification.
+
+## Example
 
 ```javascript
 const minlength = length => ({ value }) => {
@@ -130,7 +137,11 @@ const schema = VerifyJs.createSchema({
 
 # Param
 
+## Definition
+
 `$param: Object`
+
+## Example
 
 You may need to pass something to the rule methods or others to override default behavior.
 
@@ -159,12 +170,16 @@ const schema = VerifyJs.createSchema({
 
 # If
 
+## Definition
+
 `$if: FunctionRule`
 
 ```typescript
 type ParamRule = { value?: any, key?: string, path?: Array<string>, param?: Object }
 type FunctionRule = ({ value, key, path, param }: ParamRule) => any
 ```
+
+## Example
 
 For example, this feature would be useful if your form is dynamic structure.
 
