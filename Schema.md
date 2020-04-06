@@ -18,7 +18,7 @@ type Schema = Partial<{
   $normalizer: Normalizer
   $if: If
   $param: Object
-  [key: string]: Partial<Schema> | Rule | Normalizer | If | Omit<Object, 'param'>
+  [key: string]: Schema | Rule | Normalizer | If | Omit<Object, 'param'>
 }>
 ```
 
