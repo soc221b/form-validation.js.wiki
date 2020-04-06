@@ -122,8 +122,8 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   password: {
-    $rule: minLength(6),
-    $normalizer: ({ value }) => value.trim()
+    $rule: minLength(6), // without normalizer, the `messages` will be []
+    $normalizer: ({ value }) => value.trim() // with normalizer, the `messages` will be ['Must be at least 6 characters long.']
   }
 })
 ```
@@ -132,10 +132,10 @@ const schema = VerifyJs.createSchema({
 
 `$param: Object`
 
-You may need to pass something to rule methods or others to override default behavior.
+You may need to pass something to the rule methods or others to override default behavior.
 
 ```javascript
-const minlength = length => ({ value, param}) => {
+const minlength = length => ({ value, param }) => {
   const language = param.language || currentLanguage
 
   if (value.length < length) {
@@ -166,7 +166,7 @@ type ParamRule = { value?: any, key?: string, path?: Array<string>, param?: Obje
 type FunctionRule = ({ value, key, path, param }: ParamRule) => any
 ```
 
-For example, this feature would be useful if your field has dynamic structure.
+For example, this feature would be useful if your form is dynamic structure.
 
 ```javascript
 const form1 = {
