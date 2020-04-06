@@ -33,7 +33,7 @@ schema.password.$reset() // reset the password
 - `$hasMessage: Boolean` whether rule methods returned anything or not.
 - `$hasVerified: Boolean` whether the $verify or $verifySync is called.
 - `$isPending: Boolean` whether any async rule method waiting for response.
-- `$param: Object` the $param defined in schema.
+- `$params: Object` the $params defined in schema.
 
 ```javascript
 const minlength = length => ({ value }) => {
