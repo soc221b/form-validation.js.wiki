@@ -1,6 +1,6 @@
 # Methods
 
-- `$verify(target: any): Promise` or `$verify(target: any, callback: function): void`
+- `$verify(target: any): Promise` or `$verify(target: any, callback: (instance: instance) => void): void`
 - `$verifySync(target: any): instance`
 - `$reset(): void`
 
