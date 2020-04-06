@@ -41,31 +41,29 @@ schema.$messages // ['Must be at least 6 characters long.']
 
 # No Built-in Rules
 
-Even though that the `minLength` is a common rule function, should we verify `form.interests` in the following example?
+Even thought the required is a very common rule method, we could not provide everything to you.
+
+For example, if you want to adapt i18n feature:
 
 ```javascript
-const minLengthA = length => ({ value }) => {
-  if (value.length < length) {
-    return `This field should contains at least ${length} thing(s).`
-  }
-}
+const required = length => ({ value, params }) => {
+  const language = params.language || currentLanguage
 
-const minLengthB = length => ({ value }) => {
-  if (value.length !== 0 && value.length < length) {
-    return `This field should contains at least ${length} thing(s).`
+  if (value.length < length) {
+    return translate(`This field is required.`, { language })
   }
 }
 
 const form = {
-  name: 'Herbert',
-  interests: [], // given an empty array
+  password: '123',
 }
 
 const schema = VerifyJs.createSchema({
-  interests: {
-    $rule: {
-      minLength(3), // [] or [`This field should contains at least 3 thing(s).`]
-    }
+  password: {
+    $params: {
+      language: 'en-US'
+    },
+    $rule: required
   }
 })
 ```
