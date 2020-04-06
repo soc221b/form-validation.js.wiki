@@ -78,7 +78,7 @@ type ObjectRule = { $bail: Rule } | { $series: Rule } | { $parallel: Rule }
 type Rule = FunctionRule | ArrayRule | ObjectRule
 ```
 
-Except for the `undefined`, Anything is returned from rule methods that will be passed to the [`message`](/iendeavor/verifier.js/wiki/instance#getters) getter.
+Except for the `undefined`, Anything is returned from rule methods that will be passed to the [`$messages`](/iendeavor/verifier.js/wiki/instance#getters) getter.
 
 ## Example
 
@@ -129,8 +129,8 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   password: {
-    $rule: minLength(6), // without normalizer, the `message` getter returns []
-    $normalizer: ({ value }) => value.trim() // with normalizer, the `message` getter returns ['Must be at least 6 characters long.']
+    $rule: minLength(6), // without normalizer, the `$messages` getter returns []
+    $normalizer: ({ value }) => value.trim() // with normalizer, the `$messages` getter returns ['Must be at least 6 characters long.']
   }
 })
 ```
