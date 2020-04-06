@@ -44,10 +44,10 @@ schema.password.$messages
 Every `$rule` function, `$normalizer` and `$if` will be bind to the target data.
 
 ```javascript
-const sameAs = anotherPath => function ({ value, param }) {
+const sameAs = anotherPath => function ({ value, params }) {
   const anotherValue = anotherPath.reduce((another, key) => another[key], this)
   if (value !== anotherValue) {
-    return `This value should be same as ${param.field}`
+    return `This value should be same as ${params.field}`
   }
 }
 
@@ -58,7 +58,7 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   confirmPassword: {
-    $param: {
+    $params: {
       field: 'Password'
     },
     $rule: sameAs('password')
