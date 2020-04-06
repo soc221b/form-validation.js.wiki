@@ -199,6 +199,7 @@ const form2 = {
 const schema = VerifyJs.createSchema({
   ip: [
     {
+      // if
       $if: ({ value }) => Array.isArray(value),
       $rule: minLength(1),
       $iter: {
@@ -206,8 +207,13 @@ const schema = VerifyJs.createSchema({
       }
     },
     {
-      $if: () => true,
+      // else if
+      $if: ({ value }) => typeof value === 'string',
       $rule: ipAddress
+    },
+    {
+      // else
+      $rule: alwaysError
     }
   ]
 })
