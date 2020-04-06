@@ -6,9 +6,9 @@ Intuitive APIs. 🎯
 
 Asynchronous Rules Support.
 
-Full-custom Message Support.
+Type Annotation Support. 💡
 
-Type Annotation Support. 💡 
+Full-custom Message Support.
 
 Written in TypeScript. 💪
 
