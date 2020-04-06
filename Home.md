@@ -46,10 +46,16 @@ Even thought the required is a very common rule method, we could not provide eve
 For example, if you want to introduce internationalization:
 
 ```javascript
-const required = length => ({ value, params }) => {
-  const language = params.language || currentLanguage
+const required = ({ value, params }) => {
+  let isError = false
 
-  if (value.length < length) {
+  if (value === void 0) isError = true
+  else if (value === null) isError = true
+  else if ({}.toString.call(value) === '[object Object]' && Object.keys(value).length === 0) isError = true
+  else if ({}.toString.call(value) === '[object Array]' && value.length === 0) isError = true
+
+  if (isError) {
+    const language = params.language || currentLanguage
     return translate(`This field is required.`, { language })
   }
 }
