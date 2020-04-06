@@ -122,8 +122,8 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   password: {
-    $rule: minLength(6), // without normalizer, the `message` getter will be []
-    $normalizer: ({ value }) => value.trim() // with normalizer, the `message` getter will be ['Must be at least 6 characters long.']
+    $rule: minLength(6), // without normalizer, the `message` getter returns []
+    $normalizer: ({ value }) => value.trim() // with normalizer, the `message` getter returns ['Must be at least 6 characters long.']
   }
 })
 ```
