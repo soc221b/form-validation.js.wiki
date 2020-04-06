@@ -11,7 +11,7 @@ type Schema = Partial<{
   $if: If // see If section
   $params: Object // see Params section
 }> | {
-  [key: string]: Schema
+  [key: string]: Schema | Array<Schema>
 }
 ```
 
