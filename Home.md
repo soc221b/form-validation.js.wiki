@@ -41,9 +41,7 @@ schema.$messages // ['Must be at least 6 characters long.']
 
 # No Built-in Rules
 
-There is no best way to implement the rules for every projects.
-
-For example, should we verify `form.interests` in the following situation?
+Even though that the minLength is a common rule function, should we verify `form.interests` in the following example?
 
 ```javascript
 const minLengthA = length => ({ value }) => {
