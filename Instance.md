@@ -29,7 +29,7 @@ schema.password.$reset() // reset the password
 
 # Getters
 
-- `$message: Array<any>` all messages returned by rule methods.
+- `$messages: Array<any>` all messages returned by rule methods.
 - `$hasMessage: Boolean` whether rule methods returned anything or not.
 - `$hasVerified: Boolean` whether the $verify or $verifySync is called.
 - `$isPending: Boolean` whether any async rule method waiting for response.
