@@ -176,7 +176,7 @@ const schema = VerifyJs.createSchema({
 
 ```typescript
 type ParamRule = { value?: any, key?: string, path?: Array<string>, param?: Object }
-type FunctionRule = ({ value, key, path, param }: ParamRule) => any
+type FunctionRule = ({ value, key, path, param }: ParamRule) => boolean
 ```
 
 ## Example
