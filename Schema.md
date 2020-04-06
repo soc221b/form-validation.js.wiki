@@ -1,6 +1,32 @@
 # Structure
 
+## Definition
+
+`VerifierJs.createSchema(schema: Schema)`
+
+```typescript
+type Param = { value?: any, key?: string, path?: Array<string>, param?: Object }
+type FunctionRule = ({ value, key, path, param }: Param) => any
+type ArrayRule = Array<FunctionRule>
+type ObjectRule = { $bail: Rule } | { $series: Rule } | { $parallel: Rule }
+type Rule = FunctionRule | ArrayRule | ObjectRule
+
+type Normalizer = ({ value, key, path, param }: Param) => any
+
+type If = ({ value, key, path, param }: Param) => boolean
+
+type Schema = Partial<{
+  $rule: Rule
+  $normalizer: Normalizer
+  $param: Object
+  $if: If
+  [key: string]: Schema | Rule | Normalizer | Object | If
+}>
+```
+
 Everything is pretty intuitive and reasonable, verification schema is as same as the structure of data which you verify for.
+
+## Example
 
 ```javascript
 const password = '123'
@@ -74,7 +100,6 @@ type Param = { value?: any, key?: string, path?: Array<string>, param?: Object }
 type FunctionRule = ({ value, key, path, param }: Param) => any
 type ArrayRule = Array<FunctionRule>
 type ObjectRule = { $bail: Rule } | { $series: Rule } | { $parallel: Rule }
-
 type Rule = FunctionRule | ArrayRule | ObjectRule
 ```
 
