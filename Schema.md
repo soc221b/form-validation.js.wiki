@@ -4,15 +4,9 @@
 
 `VerifierJs.createSchema(schema: Schema)`
 
-```typescript
-type Param = { value?: any, key?: string, path?: Array<string>, param?: Object }
-type FunctionRule = ({ value, key, path, param }: Param) => any
-type ArrayRule = Array<FunctionRule>
-type ObjectRule = { $bail: Rule } | { $series: Rule } | { $parallel: Rule }
-type Rule = FunctionRule | ArrayRule | ObjectRule
-type Normalizer = ({ value, key, path, param }: Param) => any
-type If = ({ value, key, path, param }: Param) => boolean
+Those type not defined are showing in its section:
 
+```typescript
 type Schema = Partial<{
   $rule: Rule
   $normalizer: Normalizer
