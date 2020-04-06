@@ -9,7 +9,7 @@ type Schema = Partial<{
   $rule: Rule // see Rule section
   $normalizer: Normalizer // see Normalizer section
   $if: If // see If section
-  $param: Object // see Param section
+  $params: Object // see Params section
 }> | {
   [key: string]: Schema
 }
@@ -25,7 +25,7 @@ const password = '123'
 const schema = VerifyJs.createSchema(
   { // for password
     $rule: ...,
-    $param: ...,
+    $params: ...,
     ...
   }
 )
@@ -40,16 +40,16 @@ const passwords = [
 const schema = VerifyJs.createSchema(
   { // for passwords
     $rule: ...,
-    $param: ...,
+    $params: ...,
     ...,
     $iter: { // for passwords[?]
       $rule: ...,
-      $param: ...,
+      $params: ...,
       ...
     },
     0: { // for passwords[0]
       $rule: ...,
-      $param: ...,
+      $params: ...,
       ...
     }
   }
@@ -64,16 +64,16 @@ const form = {
 const schema = VerifyJs.createSchema(
   { // for form
     $rule: ...,
-    $param: ...,
+    $params: ...,
     ...,
     $iter: { // for form.?
       $rule: ...,
-      $param: ...,
+      $params: ...,
       ...
     },
     password: { // for form.password
       $rule: ...,
-      $param: ...,
+      $params: ...,
       ...
     }
   }
@@ -151,19 +151,19 @@ const schema = VerifyJs.createSchema({
 })
 ```
 
-# Param
+# Params
 
 ## Definition
 
-`$param: Object`
+`$params: Object`
 
 ## Example
 
 You may need to pass something to the rule methods or others to override default behavior.
 
 ```javascript
-const minlength = length => ({ value, param }) => {
-  const language = param.language || currentLanguage
+const minlength = length => ({ value, params }) => {
+  const language = params.language || currentLanguage
 
   if (value.length < length) {
     return translate(`Must be at least {length} characters long.`, { length, language })
@@ -176,7 +176,7 @@ const form = {
 
 const schema = VerifyJs.createSchema({
   password: {
-    $param: {
+    $params: {
       language: 'en-US'
     },
     $rule: minLength(6)
