@@ -8,6 +8,8 @@ Asynchronous Rules Support.
 
 Full-custom Message Support.
 
+Type Annotation Support. 💡 
+
 Written in TypeScript. 💪
 
 Self Sufficient.
