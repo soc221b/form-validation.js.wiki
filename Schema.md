@@ -24,9 +24,7 @@ const password = '123'
 
 const schema = VerifyJs.createSchema(
   { // for password
-    $rule: ...,
-    $params: ...,
-    ...
+    $rule: () => {},
   }
 )
 ```
@@ -39,18 +37,12 @@ const passwords = [
 
 const schema = VerifyJs.createSchema(
   { // for passwords
-    $rule: ...,
-    $params: ...,
-    ...,
+    $rule: () => {},
     $iter: { // for passwords[?]
-      $rule: ...,
-      $params: ...,
-      ...
+      $rule: () => {},
     },
     0: { // for passwords[0]
-      $rule: ...,
-      $params: ...,
-      ...
+      $rule: () => {},
     }
   }
 )
@@ -63,18 +55,12 @@ const form = {
 
 const schema = VerifyJs.createSchema(
   { // for form
-    $rule: ...,
-    $params: ...,
-    ...,
+    $rule: () => {},
     $iter: { // for form.?
-      $rule: ...,
-      $params: ...,
-      ...
+      $rule: () => {},
     },
     password: { // for form.password
-      $rule: ...,
-      $params: ...,
-      ...
+      $rule: () => {},
     }
   }
 )
