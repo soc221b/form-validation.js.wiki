@@ -43,7 +43,7 @@ schema.$messages // ['Must be at least 6 characters long.']
 
 Even thought the required is a very common rule method, we could not provide everything to you.
 
-For example, if you want to adapt i18n feature:
+For example, if you want to introduce internationalization:
 
 ```javascript
 const required = length => ({ value, params }) => {
