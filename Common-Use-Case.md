@@ -56,7 +56,7 @@ const schema = VerifyJs.createSchema({
     $params: {
       sameAsField: 'Password'
     },
-    $rule: sameAs(['target', 'password'])
+    $rule: sameAs(['password'])
   }
 })
 ```
