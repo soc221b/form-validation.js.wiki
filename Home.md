@@ -41,7 +41,7 @@ schema.$messages // ['Must be at least 6 characters long.']
 
 # No Built-in Rules
 
-Even though the `required` is a very common rule method, sometimes you still need to override it.
+Even though the `required` is a very common rule method, sometimes you still need to re-write it.
 
 For example, if you want to introduce internationalization:
 
