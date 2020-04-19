@@ -1,1 +1,1 @@
-- SameAs feature
+- verifier context
