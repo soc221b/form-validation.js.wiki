@@ -73,8 +73,8 @@ const schema = VerifyJs.createSchema(
 `$rule: Rule`
 
 ```typescript
-type Param = { value?: any, key?: string, path?: Array<string>, params?: Object }
-type FunctionRule = ({ value, key, path, params }: Param) => any
+type Param = { value?: any, key?: string, path?: Array<string>, target?: any, params?: Object }
+type FunctionRule = ({ value, key, path, target, params }: Param) => any
 type ArrayRule = Array<FunctionRule>
 type ObjectRule = { $bail: Rule } | { $series: Rule } | { $parallel: Rule }
 type Rule = FunctionRule | ArrayRule | ObjectRule
@@ -111,8 +111,8 @@ const schema = VerifyJs.createSchema({
 `$normalizer: Normalizer`
 
 ```typescript
-type Param = { value?: any, key?: string, path?: Array<string>, params?: Object }
-type Normalizer = ({ value, key, path, params }: Param) => any
+type Param = { value?: any, key?: string, path?: Array<string>, target?: any, params?: Object }
+type Normalizer = ({ value, key, path, target, params }: Param) => any
 ```
 The value will be normalized before verification.
 
@@ -177,8 +177,8 @@ const schema = VerifyJs.createSchema({
 `$if: If`
 
 ```typescript
-type Param = { value?: any, key?: string, path?: Array<string>, params?: Object }
-type If = ({ value, key, path, params }: Param) => boolean
+type Param = { value?: any, key?: string, path?: Array<string>, target?: any, params?: Object }
+type If = ({ value, key, path, target, params }: Param) => boolean
 ```
 
 ## Example
