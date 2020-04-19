@@ -13,8 +13,8 @@
   + [Methods](/iendeavor/verifier.js/wiki/instance#methods)
   + [Getters](/iendeavor/verifier.js/wiki/instance#getters)
 
-- [Advanced Usage](/iendeavor/verifier.js/wiki/advanced-usage#)
-  + [Custom Message](/iendeavor/verifier.js/wiki/advanced-usage#custom-message)
+- [Common Use Case](/iendeavor/verifier.js/wiki/common-use-case#)
+  + [Custom Message](/iendeavor/verifier.js/wiki/common-use-case#custom-message)
 
 (draft)
 - [Config](/iendeavor/verifier.js/wiki/config#)
