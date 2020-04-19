@@ -34,6 +34,7 @@ schema.password.$reset() // reset the password
 - `$hasVerified: Boolean` whether the $verify or $verifySync is called.
 - `$isPending: Boolean` whether any async rule method waiting for response.
 - `$params: Object` the $params defined in schema.
+- `$iter: Array<any>`
 
 ```javascript
 const minlength = length => ({ value }) => {
