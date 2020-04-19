@@ -34,9 +34,10 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-schema.$verifySync(form)
-schema.$hasMessage // true
-schema.$messages // ['Must be at least 6 characters long.']
+schema.$verify(form, () => {
+  schema.$hasMessage // true
+  schema.$messages // ['Must be at least 6 characters long.']
+})
 ```
 
 # No Built-in Rules
