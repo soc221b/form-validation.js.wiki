@@ -42,7 +42,7 @@ schema.$verify(target, () => {
 const sameAs = anotherPath => ({value, target, params}) => {
   const anotherValue = anotherPath.reduce((value, key) => value[key], target)
   if (anotherValue !== value) {
-    return `This field should same as ${params.sameAsField}`
+    return `This field should be the same as ${params.sameAsField}.`
   }
 }
 
