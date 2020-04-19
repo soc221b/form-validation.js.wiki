@@ -32,9 +32,8 @@ const schema = VerifyJs.createSchema({
 schema.$verify(target, () => {
   console.log(schema.password.$messages)
 })
-/*
-> [[`error`, `Must be at least 6 characters long.`],  [`warning`, `Should use more characters.`]]
-*/
+
+// > [[`error`, `Must be at least 6 characters long.`],  [`warning`, `Should use more characters.`]]
 ```
 
 # Scope
