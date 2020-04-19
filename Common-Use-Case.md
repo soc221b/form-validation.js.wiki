@@ -35,3 +35,28 @@ schema.$verify(target, () => {
 
 // > [[`error`, `Must be at least 6 characters long.`],  [`warning`, `Should use more characters.`]]
 ```
+
+# Same As
+
+```javascript
+const sameAs = anotherPath => ({value, target, params}) => {
+  const anotherValue = anotherPath.reduce((value, key) => value[key], target)
+  if (anotherValue !== value) {
+    return `This field should same as ${params.sameAsField}`
+  }
+}
+
+const form = {
+  password: '123',
+  confirmPassword: '456'
+}
+
+const schema = VerifyJs.createSchema({
+  confirmPassword: {
+    $params: {
+      sameAsField: 'Password'
+    },
+    $rule: sameAs(['target', 'password'])
+  }
+})
+```
