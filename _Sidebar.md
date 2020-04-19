@@ -15,6 +15,7 @@
 
 - [Common Use Case](/iendeavor/verifier.js/wiki/common-use-case#)
   + [Custom Message](/iendeavor/verifier.js/wiki/common-use-case#custom-message)
+  + [Same As](/iendeavor/verifier.js/wiki/common-use-case#same-as)
 
 (draft)
 - [Config](/iendeavor/verifier.js/wiki/config#)
