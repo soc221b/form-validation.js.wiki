@@ -1,7 +1,6 @@
 # Methods
 
 - `$verify(target: any): Promise` or `$verify(target: any, callback: (instance: instance) => void): void`
-- `$verifySync(target: any): instance`
 - `$reset(): void`
 
 ```javascript
@@ -23,15 +22,16 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-schema.$verifySync(form) // verify entire form
-schema.password.$reset() // reset the password
+schema.$verify(form, () => {
+  schema.password.$reset() // reset the password
+) // verify entire form
 ```
 
 # Getters
 
 - `$messages: Array<any>` all messages returned by rule methods.
 - `$hasMessage: Boolean` whether rule methods returned anything or not.
-- `$hasVerified: Boolean` whether the $verify or $verifySync is called.
+- `$hasVerified: Boolean` whether the $verify is called.
 - `$isPending: Boolean` whether any async rule method waiting for response.
 - `$params: Object` the $params defined in schema.
 - `$iter: Array<any>`
@@ -55,7 +55,8 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-schema.$verifySync(form)
-schema.password.$messages // [`Must be at least 6 characters long.`]
-schema.password.$hasMessage // true
+schema.$verify(form, () => {
+  schema.password.$messages // [`Must be at least 6 characters long.`]
+  schema.password.$hasMessage // true
+})
 ```
