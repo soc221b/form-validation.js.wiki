@@ -29,8 +29,9 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-schema.$verifySync(target)
-schema.password.$messages
+schema.$verify(target, () => {
+  console.log(schema.password.$messages)
+})
 /*
 [
   [`error`, `Must be at least 6 characters long.`], 
@@ -65,5 +66,5 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-schema.$verifySync(form)
+schema.$verify(form)
 ```
