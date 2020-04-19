@@ -59,8 +59,7 @@ schema.$verify(form, () => {
   console.log(schema.password.$messages)
   console.log(schema.password.$hasMessage)
 })
-/*
-> [`Must be at least 6 characters long.`]
-> true
-*/
+
+// > [`Must be at least 6 characters long.`]
+// > true
 ```
