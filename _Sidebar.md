@@ -15,7 +15,6 @@
 
 - [Advanced Usage](/iendeavor/verifier.js/wiki/advanced-usage#)
   + [Custom Message](/iendeavor/verifier.js/wiki/advanced-usage#custom-message)
-  + [Scope](/iendeavor/verifier.js/wiki/advanced-usage#scope)
 
 (draft)
 - [Config](/iendeavor/verifier.js/wiki/config#)
