@@ -51,13 +51,7 @@ For example, if you want to introduce internationalization:
 
 ```javascript
 const required = ({ value, params }) => {
-  const isError = (
-    (value === void 0) ||
-    (value === null) ||
-    (value === '') ||
-    (Object.prototype.toString.call(value) === '[object Object]' && Object.keys(value).length === 0) ||
-    (Object.prototype.toString.call(value) === '[object Array]' && value.length === 0)
-  )
+  const isError = value === void 0
 
   if (isError) {
     const language = params.language || currentLanguage
