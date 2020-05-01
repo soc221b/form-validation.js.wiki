@@ -1,2 +1,4 @@
 - verifier context
 - always alarm error message
+- readme
+- reset
