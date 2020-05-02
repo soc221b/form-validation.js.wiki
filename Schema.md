@@ -8,7 +8,6 @@
 type Schema = Partial<{
   $rule: Rule // see Rule section
   $normalizer: Normalizer // see Normalizer section
-  $if: If // see If section
   $params: Object // see Params section
 }> | {
   [key: string]: Schema | Array<Schema>
@@ -167,54 +166,5 @@ const schema = VerifyJs.createSchema({
     },
     $rule: minLength(6)
   }
-})
-```
-
-# If
-
-## Definition
-
-`$if: If`
-
-```typescript
-type Param = { value?: any, key?: string, path?: Array<string>, target?: any, params?: Object }
-type If = ({ value, key, path, target, params }: Param) => boolean
-```
-
-## Example
-
-For example, this feature would be useful for dynamic validation.
-
-```javascript
-const form1 = {
-  ip: [
-    '8.8.8.8'
-  ]
-}
-
-const form2 = {
-  ip: '8.8.8.8'
-}
-
-const schema = VerifyJs.createSchema({
-  ip: [
-    {
-      // if
-      $if: ({ value }) => Array.isArray(value),
-      $rule: minLength(1),
-      $iter: {
-        $rule: ipAddress
-      }
-    },
-    {
-      // else if
-      $if: ({ value }) => typeof value === 'string',
-      $rule: ipAddress
-    },
-    {
-      // else
-      $rule: alwaysError
-    }
-  ]
 })
 ```
