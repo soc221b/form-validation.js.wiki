@@ -28,13 +28,13 @@ const form = {
   password: '123'
 }
 
-const schema = VerifyJs.createSchema({
+const schema = FormValidation.createSchema({
   password: {
     $rule: minlength(6)
   }
 })
 
-schema.$verify(form, () => {
+schema.$validate(form, () => {
   console.log(schema.$hasMessage)
   console.log(schema.$messages)
 })
@@ -63,7 +63,7 @@ const form = {
   password: '123',
 }
 
-const schema = VerifyJs.createSchema({
+const schema = FormValidation.createSchema({
   password: {
     $params: {
       language: 'en-US'
