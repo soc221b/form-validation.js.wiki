@@ -1,6 +1,6 @@
 # Methods
 
-- `$verify(target: any): Promise` or `$verify(target: any, callback: (instance: instance) => void): void`
+- `$validate(target: any): Promise` or `$validate(target: any, callback: (instance: instance) => void): void`
 - `$reset(): void`
 
 ```javascript
@@ -14,7 +14,7 @@ const form = {
   password: '123'
 }
 
-const schema = VerifyJs.createSchema({
+const schema = FormValidation.createSchema({
   password: {
     $rule: [
       minLength(6)
@@ -22,16 +22,16 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-schema.$verify(form, () => {
+schema.$validate(form, () => {
   schema.password.$reset() // reset the password
-) // verify entire form
+) // validate entire form
 ```
 
 # Getters
 
 - `$messages: Array<any>` all messages returned by rule methods.
 - `$hasMessage: Boolean` whether rule methods returned anything or not.
-- `$hasVerified: Boolean` whether the $verify is called.
+- `$hasValidated: Boolean` whether the $validate is called.
 - `$isPending: Boolean` whether any async rule method waiting for response.
 - `$params: Object` the $params defined in schema.
 - `$iter: Array<any>`
@@ -47,7 +47,7 @@ const form = {
   password: '123'
 }
 
-const schema = VerifyJs.createSchema({
+const schema = FormValidation.createSchema({
   password: {
     $rule: [
       minLength(6)
@@ -55,7 +55,7 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-schema.$verify(form, () => {
+schema.$validate(form, () => {
   console.log(schema.password.$messages)
   console.log(schema.password.$hasMessage)
 })
