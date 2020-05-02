@@ -1,4 +1,4 @@
-- verifier context
+- validation context
 - always alarm error message
 - readme
 - reset
