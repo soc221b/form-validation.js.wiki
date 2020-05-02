@@ -1,4 +1,4 @@
-The most customizable verification framework for JavaScript.
+The most customizable validation framework for JavaScript.
 
 # Feature
 
