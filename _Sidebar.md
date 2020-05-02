@@ -7,7 +7,6 @@
   + [Rule](/iendeavor/verifier.js/wiki/schema#rule)
   + [Normalizer](/iendeavor/verifier.js/wiki/schema#normalizer)
   + [Params](/iendeavor/verifier.js/wiki/schema#params)
-  + [If](/iendeavor/verifier.js/wiki/schema#if)
 
 - [Instance](/iendeavor/verifier.js/wiki/instance#)
   + [Methods](/iendeavor/verifier.js/wiki/instance#methods)
