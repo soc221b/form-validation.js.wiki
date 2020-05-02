@@ -10,7 +10,7 @@ type Schema = Partial<{
   $normalizer: Normalizer // see Normalizer section
   $params: Object // see Params section
 }> | {
-  [key: string]: Schema | Array<Schema>
+  [key: string]: Schema
 }
 ```
 
