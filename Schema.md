@@ -2,7 +2,7 @@
 
 ## Definition
 
-`VerifierJs.createSchema(schema: Schema)`
+`FormValidation.createSchema(schema: Schema)`
 
 ```typescript
 type Schema = Partial<{
@@ -14,14 +14,14 @@ type Schema = Partial<{
 }
 ```
 
-Everything is pretty intuitive and reasonable, verification schema is as same as the structure of data which you verify for.
+Everything is pretty intuitive and reasonable, validation schema is as same as the structure of data which you validate for.
 
 ## Example
 
 ```javascript
 const password = '123'
 
-const schema = VerifyJs.createSchema(
+const schema = FormValidation.createSchema(
   { // for password
     $rule: () => {},
   }
@@ -34,7 +34,7 @@ const passwords = [
   '456'
 ]
 
-const schema = VerifyJs.createSchema(
+const schema = FormValidation.createSchema(
   { // for passwords
     $rule: () => {},
     $iter: { // for passwords[?]
@@ -52,7 +52,7 @@ const form = {
   password: '123'
 }
 
-const schema = VerifyJs.createSchema(
+const schema = FormValidation.createSchema(
   { // for form
     $rule: () => {},
     $iter: { // for form.?
@@ -79,7 +79,7 @@ type ObjectRule = { $bail: Rule } | { $series: Rule } | { $parallel: Rule }
 type Rule = FunctionRule | ArrayRule | ObjectRule
 ```
 
-Except for the `undefined`, Anything is returned from rule methods that will be passed to the [`$messages`](/iendeavor/verifier.js/wiki/instance#getters) getter.
+Except for the `undefined`, Anything is returned from rule methods that will be passed to the [`$messages`](/iendeavor/form-validation/wiki/instance#getters) getter.
 
 ## Example
 
@@ -94,7 +94,7 @@ const form = {
   password: '123'
 }
 
-const schema = VerifyJs.createSchema({
+const schema = FormValidation.createSchema({
   password: {
     $rule: [
       minLength(6)
@@ -128,7 +128,7 @@ const form = {
   password: '123   '
 }
 
-const schema = VerifyJs.createSchema({
+const schema = FormValidation.createSchema({
   password: {
     $rule: minLength(6), // without normalizer, the `$messages` getter returns []
     $normalizer: ({ value }) => value.trim() // with normalizer, the `$messages` getter returns ['Must be at least 6 characters long.']
@@ -159,7 +159,7 @@ const form = {
   password: '123',
 }
 
-const schema = VerifyJs.createSchema({
+const schema = FormValidation.createSchema({
   password: {
     $params: {
       language: 'en-US'
