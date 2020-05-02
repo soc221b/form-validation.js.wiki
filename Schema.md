@@ -114,7 +114,7 @@ const schema = VerifyJs.createSchema({
 type Param = { value?: any, key?: string, path?: Array<string>, target?: any, params?: Object }
 type Normalizer = ({ value, key, path, target, params }: Param) => any
 ```
-The value will be normalized before verification.
+The value will be normalized before $rule, $if.
 
 ## Example
 
