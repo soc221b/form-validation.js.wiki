@@ -20,7 +20,7 @@ const form = {
   password: '123'
 }
 
-const schema = VerifyJs.createSchema({
+const schema = FormValidation.createSchema({
   password: {
     $rule: [
       minLength(6),
@@ -29,7 +29,7 @@ const schema = VerifyJs.createSchema({
   }
 })
 
-schema.$verify(target, () => {
+schema.$validate(target, () => {
   console.log(schema.password.$messages)
 })
 
@@ -51,7 +51,7 @@ const form = {
   confirmPassword: '456'
 }
 
-const schema = VerifyJs.createSchema({
+const schema = FormValidation.createSchema({
   confirmPassword: {
     $params: {
       sameAsField: 'Password'
