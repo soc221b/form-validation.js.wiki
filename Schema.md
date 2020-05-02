@@ -145,7 +145,7 @@ const schema = VerifyJs.createSchema({
 
 ## Example
 
-You may need to pass something to the rule methods or others to override default behavior.
+You could pass something to the rule methods or others to override default behavior.
 
 ```javascript
 const minlength = length => ({ value, params }) => {
@@ -183,7 +183,7 @@ type If = ({ value, key, path, target, params }: Param) => boolean
 
 ## Example
 
-For example, this feature would be useful if your form is dynamic structure.
+For example, this feature would be useful for dynamic validation.
 
 ```javascript
 const form1 = {
