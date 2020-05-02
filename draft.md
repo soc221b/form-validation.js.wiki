@@ -3,9 +3,9 @@
 The following is all configs(and its default values).
 
 ```javascript
-VerifierJs.config({
-  verifyOnBound: false,
-  verifyOnUpdated: true
+FormValidation.config({
+  validateOnBound: false,
+  validateOnUpdated: true
 })
 ```
 
@@ -14,10 +14,10 @@ VerifierJs.config({
 You can use second parameter to set Schema-scoped config.
 
 ```javascript
-VerifierJs.createSchema({}, {
+FormValidation.createSchema({}, {
   config: {
-    verifyOnBound: false,
-    verifyOnUpdated: true
+    validateOnBound: false,
+    validateOnUpdated: true
   }
 })
 ```
@@ -27,10 +27,10 @@ VerifierJs.createSchema({}, {
 You can even override global config for any partial schema.
 
 ```javascript
-VerifierJs.createSchema({
+FormValidation.createSchema({
   $config: {
-    verifyOnBound: false,
-    verifyOnUpdated: true
+    validateOnBound: false,
+    validateOnUpdated: true
   }
 })
 ```
@@ -62,7 +62,7 @@ const form2 = {
   ip: '8.8.8.8'
 }
 
-const schema = VerifyJs.createSchema({
+const schema = FormValidation.createSchema({
   ip: [
     {
       // if
