@@ -1,1 +1,0 @@
-- [Home](/iendeavor/verifier.js/wiki#)
