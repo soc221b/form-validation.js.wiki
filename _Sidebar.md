@@ -1,1 +1,1 @@
-- [Home](/iendeavor/verifier.js/wiki#)local-config)
+- [Home](/iendeavor/verifier.js/wiki#)
