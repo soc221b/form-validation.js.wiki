@@ -2,3 +2,4 @@
 - always alarm error message
 - readme
 - reset
+- custom hasError? https://github.com/vuelidate/vuelidate/issues/315
