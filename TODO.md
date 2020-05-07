@@ -1,5 +1,5 @@
 - validation context
-- always alarm error message
+- async
 - readme
 - reset
 - custom hasError? https://github.com/vuelidate/vuelidate/issues/315
