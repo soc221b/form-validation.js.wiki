@@ -8,3 +8,4 @@
 - Add DFS/BFS method for custom functions (e.g., custom validation strategy)
 - should we need to pass parameters from rule to error message?
 - highlight feature: low learning curve
+- bind target
