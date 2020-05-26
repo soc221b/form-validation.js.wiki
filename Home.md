@@ -15,5 +15,6 @@
   Array: $get (object, key) { return object[key] }
   Map: $get (object, key) { return object.get(key) }
   WeakMap: $get (object, key) { return object.get(key) }
+  Moment: $get (object, key) { return object[key]() }
   ...
 ```
