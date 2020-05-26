@@ -10,3 +10,10 @@
 - highlight feature: low learning curve
 - bind target
 - getter: to allow everything can be used as nesting structure
+```
+  Object: $get (object, key) { return object[key] }
+  Array: $get (object, key) { return object[key] }
+  Map: $get (object, key) { return object.get(key) }
+  WeakMap: $get (object, key) { return object.get(key) }
+  ...
+```
