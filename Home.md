@@ -9,3 +9,4 @@
 - should we need to pass parameters from rule to error message?
 - highlight feature: low learning curve
 - bind target
+- getter: to allow everything can be used as nesting structure
